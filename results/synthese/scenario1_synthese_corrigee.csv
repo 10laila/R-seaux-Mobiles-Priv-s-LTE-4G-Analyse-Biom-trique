@@ -1,0 +1,7 @@
+prb,mesure,count,mean,std
+25,debit_dl,5,15.694,0.044
+25,debit_ul,5,8.098,0.067
+50,debit_dl,5,31.217,0.154
+50,debit_ul,5,18.661,0.137
+100,debit_dl,5,46.383,7.572
+100,debit_ul,5,37.497,1.831

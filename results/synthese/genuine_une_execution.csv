@@ -1,0 +1,2 @@
+tentatives,requetes_reussies,erreurs_reseau,SIM_valides,visages_acceptes,acces_acceptes,distance_moyenne,temps_median_ms,temps_moyen_stable_ms,n_mesures_stables
+30,29,1,29,29,29,0.4847,160.96,160.22,28

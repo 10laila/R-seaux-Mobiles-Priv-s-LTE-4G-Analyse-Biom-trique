@@ -1,0 +1,2 @@
+paires,echec_detection_pct,EER_pct,seuil_EER,seuil,FAR_pct,FRR_pct,AUC,precision_10fold_pct,precision_IC95_pct,temps_empreinte_ms
+100,7.000000000000001,0.0,0.5628001193553096,0.6,2.2222222222222223,0.0,1.0,100.0,0.0,13.019228250013839

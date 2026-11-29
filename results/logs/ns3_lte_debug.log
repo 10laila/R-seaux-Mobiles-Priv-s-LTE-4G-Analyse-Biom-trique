@@ -1,0 +1,466 @@
+[0/2] Re-checking globbed directories...
+ninja: no work to do.
++0.000000000s 0x64f664d94a60 IMSI 1 RNTI 0 UeRrc IDLE_START --> IDLE_WAIT_MIB
++0.000000000s 0x64f664d98c30 IMSI 2 RNTI 0 UeRrc IDLE_START --> IDLE_WAIT_MIB
++0.000000000s 0x64f664d9c950 IMSI 3 RNTI 0 UeRrc IDLE_START --> IDLE_WAIT_MIB
++0.000000000s 0x64f664da0a50 IMSI 4 RNTI 0 UeRrc IDLE_START --> IDLE_WAIT_MIB
+AnimationInterface WARNING:Node:1 Does not have a mobility model. Use SetConstantPosition if it is stationary
+AnimationInterface WARNING:Node:2 Does not have a mobility model. Use SetConstantPosition if it is stationary
+AnimationInterface WARNING:Node:1 Does not have a mobility model. Use SetConstantPosition if it is stationary
+AnimationInterface WARNING:Node:2 Does not have a mobility model. Use SetConstantPosition if it is stationary
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Simulation LTE NetAnim demarree
+Nombre UE : 4
+Bande passante : 50 RB
+Serveur : 1.0.0.2
++0.000214285s 0x64f664d94a60 IMSI 1 RNTI 0 UeRrc IDLE_WAIT_MIB --> IDLE_CAMPED_NORMALLY
++0.000214285s 0x64f664d94a60 IMSI 1 RNTI 0 UeRrc IDLE_CAMPED_NORMALLY --> IDLE_WAIT_SIB2
++0.000214285s 0x64f664d98c30 IMSI 2 RNTI 0 UeRrc IDLE_WAIT_MIB --> IDLE_CAMPED_NORMALLY
++0.000214285s 0x64f664d98c30 IMSI 2 RNTI 0 UeRrc IDLE_CAMPED_NORMALLY --> IDLE_WAIT_SIB2
++0.000214285s 0x64f664d9c950 IMSI 3 RNTI 0 UeRrc IDLE_WAIT_MIB --> IDLE_CAMPED_NORMALLY
++0.000214285s 0x64f664d9c950 IMSI 3 RNTI 0 UeRrc IDLE_CAMPED_NORMALLY --> IDLE_WAIT_SIB2
++0.000214285s 0x64f664da0a50 IMSI 4 RNTI 0 UeRrc IDLE_WAIT_MIB --> IDLE_CAMPED_NORMALLY
++0.000214285s 0x64f664da0a50 IMSI 4 RNTI 0 UeRrc IDLE_CAMPED_NORMALLY --> IDLE_WAIT_SIB2
++0.016000000s 0x64f664d94a60 IMSI 1 RNTI 0 UeRrc IDLE_WAIT_SIB2 --> IDLE_RANDOM_ACCESS
++0.016000000s 0x64f664d98c30 IMSI 2 RNTI 0 UeRrc IDLE_WAIT_SIB2 --> IDLE_RANDOM_ACCESS
++0.016000000s 0x64f664d9c950 IMSI 3 RNTI 0 UeRrc IDLE_WAIT_SIB2 --> IDLE_RANDOM_ACCESS
++0.016000000s 0x64f664da0a50 IMSI 4 RNTI 0 UeRrc IDLE_WAIT_SIB2 --> IDLE_RANDOM_ACCESS
++0.020214285s 0x64f664d94a60 IMSI 1 RNTI 1 UeRrc IDLE_RANDOM_ACCESS --> IDLE_CONNECTING
++0.020214285s 0x64f664d98c30 IMSI 2 RNTI 2 UeRrc IDLE_RANDOM_ACCESS --> IDLE_CONNECTING
++0.020214285s 0x64f664c4cba0 IMSI 1 RNTI 1 UeManager INITIAL_RANDOM_ACCESS --> CONNECTION_SETUP
++0.020214285s 0x64f664c4c680 IMSI 2 RNTI 2 UeManager INITIAL_RANDOM_ACCESS --> CONNECTION_SETUP
++0.020214285s 0x64f664d94a60 IMSI 1 RNTI 1 UeRrc IDLE_CONNECTING --> CONNECTED_NORMALLY
++0.020214285s 0x64f664d98c30 IMSI 2 RNTI 2 UeRrc IDLE_CONNECTING --> CONNECTED_NORMALLY
++0.020214285s 0x64f664c4cba0 IMSI 1 RNTI 1 UeManager CONNECTION_SETUP --> ATTACH_REQUEST
++0.020214285s 0x64f664c4c680 IMSI 2 RNTI 2 UeManager CONNECTION_SETUP --> ATTACH_REQUEST
++0.020214787s 0x64f664c4cba0 IMSI 1 RNTI 1 UeManager ATTACH_REQUEST --> CONNECTED_NORMALLY
++0.020214787s 0x64f664c4cba0 IMSI 1 RNTI 1 UeManager CONNECTED_NORMALLY --> CONNECTION_RECONFIGURATION
++0.020214787s DoRecvRrcConnectionReconfiguration haveNonCriticalExtension:false
++0.020214787s haveMobilityControlInfo == false
++0.020214787s request to modify SRB1 (skipping as currently not implemented)
++0.020214787s 0x64f664d94a60 IMSI 1 adding/modifying DRBID 1 LC 3
++0.020214787s New Data Radio Bearer
++0.020214787s 0x64f664c4cba0 IMSI 1 RNTI 1 UeManager CONNECTION_RECONFIGURATION --> CONNECTED_NORMALLY
++0.020214920s 0x64f664c4c680 IMSI 2 RNTI 2 UeManager ATTACH_REQUEST --> CONNECTED_NORMALLY
++0.020214920s 0x64f664c4c680 IMSI 2 RNTI 2 UeManager CONNECTED_NORMALLY --> CONNECTION_RECONFIGURATION
++0.020214920s DoRecvRrcConnectionReconfiguration haveNonCriticalExtension:false
++0.020214920s haveMobilityControlInfo == false
++0.020214920s request to modify SRB1 (skipping as currently not implemented)
++0.020214920s 0x64f664d98c30 IMSI 2 adding/modifying DRBID 1 LC 3
++0.020214920s New Data Radio Bearer
++0.020214920s 0x64f664c4c680 IMSI 2 RNTI 2 UeManager CONNECTION_RECONFIGURATION --> CONNECTED_NORMALLY
++0.025214285s 0x64f664d9c950 IMSI 3 RNTI 3 UeRrc IDLE_RANDOM_ACCESS --> IDLE_CONNECTING
++0.025214285s 0x64f664da0a50 IMSI 4 RNTI 4 UeRrc IDLE_RANDOM_ACCESS --> IDLE_CONNECTING
++0.025214285s 0x64f664bdf730 IMSI 3 RNTI 3 UeManager INITIAL_RANDOM_ACCESS --> CONNECTION_SETUP
++0.025214285s 0x64f664be05f0 IMSI 4 RNTI 4 UeManager INITIAL_RANDOM_ACCESS --> CONNECTION_SETUP
++0.025214285s 0x64f664d9c950 IMSI 3 RNTI 3 UeRrc IDLE_CONNECTING --> CONNECTED_NORMALLY
++0.025214285s 0x64f664da0a50 IMSI 4 RNTI 4 UeRrc IDLE_CONNECTING --> CONNECTED_NORMALLY
++0.025214285s 0x64f664bdf730 IMSI 3 RNTI 3 UeManager CONNECTION_SETUP --> ATTACH_REQUEST
++0.025214285s 0x64f664be05f0 IMSI 4 RNTI 4 UeManager CONNECTION_SETUP --> ATTACH_REQUEST
++0.025214787s 0x64f664bdf730 IMSI 3 RNTI 3 UeManager ATTACH_REQUEST --> CONNECTED_NORMALLY
++0.025214787s 0x64f664bdf730 IMSI 3 RNTI 3 UeManager CONNECTED_NORMALLY --> CONNECTION_RECONFIGURATION
++0.025214787s DoRecvRrcConnectionReconfiguration haveNonCriticalExtension:false
++0.025214787s haveMobilityControlInfo == false
++0.025214787s request to modify SRB1 (skipping as currently not implemented)
++0.025214787s 0x64f664d9c950 IMSI 3 adding/modifying DRBID 1 LC 3
++0.025214787s New Data Radio Bearer
++0.025214787s 0x64f664bdf730 IMSI 3 RNTI 3 UeManager CONNECTION_RECONFIGURATION --> CONNECTED_NORMALLY
++0.025214920s 0x64f664be05f0 IMSI 4 RNTI 4 UeManager ATTACH_REQUEST --> CONNECTED_NORMALLY
++0.025214920s 0x64f664be05f0 IMSI 4 RNTI 4 UeManager CONNECTED_NORMALLY --> CONNECTION_RECONFIGURATION
++0.025214920s DoRecvRrcConnectionReconfiguration haveNonCriticalExtension:false
++0.025214920s haveMobilityControlInfo == false
++0.025214920s request to modify SRB1 (skipping as currently not implemented)
++0.025214920s 0x64f664da0a50 IMSI 4 adding/modifying DRBID 1 LC 3
++0.025214920s New Data Radio Bearer
++0.025214920s 0x64f664be05f0 IMSI 4 RNTI 4 UeManager CONNECTION_RECONFIGURATION --> CONNECTED_NORMALLY
++2.000000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 16 Time: +2s
++2.000000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 17 Time: +2s
++2.000000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 18 Time: +2s
++2.000000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 19 Time: +2s
++2.014933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 0 Uid: 16 TXtime: +2e+09ns RXtime: +2.01493e+09ns Delay: +1.49338e+07ns
++2.014938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 0 Uid: 17 TXtime: +2e+09ns RXtime: +2.01494e+09ns Delay: +1.49382e+07ns
++2.014942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 0 Uid: 18 TXtime: +2e+09ns RXtime: +2.01494e+09ns Delay: +1.49425e+07ns
++2.014946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 0 Uid: 19 TXtime: +2e+09ns RXtime: +2.01495e+09ns Delay: +1.49468e+07ns
++2.100000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 24 Time: +2.1s
++2.100000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 25 Time: +2.1s
++2.100000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 26 Time: +2.1s
++2.100000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 27 Time: +2.1s
++2.113933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 1 Uid: 24 TXtime: +2.1e+09ns RXtime: +2.11393e+09ns Delay: +1.39338e+07ns
++2.113938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 1 Uid: 25 TXtime: +2.1e+09ns RXtime: +2.11394e+09ns Delay: +1.39382e+07ns
++2.113942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 1 Uid: 26 TXtime: +2.1e+09ns RXtime: +2.11394e+09ns Delay: +1.39425e+07ns
++2.113946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 1 Uid: 27 TXtime: +2.1e+09ns RXtime: +2.11395e+09ns Delay: +1.39468e+07ns
++2.200000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 32 Time: +2.2s
++2.200000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 33 Time: +2.2s
++2.200000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 34 Time: +2.2s
++2.200000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 35 Time: +2.2s
++2.213933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 2 Uid: 32 TXtime: +2.2e+09ns RXtime: +2.21393e+09ns Delay: +1.39338e+07ns
++2.213938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 2 Uid: 33 TXtime: +2.2e+09ns RXtime: +2.21394e+09ns Delay: +1.39382e+07ns
++2.213942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 2 Uid: 34 TXtime: +2.2e+09ns RXtime: +2.21394e+09ns Delay: +1.39425e+07ns
++2.213946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 2 Uid: 35 TXtime: +2.2e+09ns RXtime: +2.21395e+09ns Delay: +1.39468e+07ns
++2.300000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 40 Time: +2.3s
++2.300000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 41 Time: +2.3s
++2.300000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 42 Time: +2.3s
++2.300000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 43 Time: +2.3s
++2.313933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 3 Uid: 40 TXtime: +2.3e+09ns RXtime: +2.31393e+09ns Delay: +1.39338e+07ns
++2.313938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 3 Uid: 41 TXtime: +2.3e+09ns RXtime: +2.31394e+09ns Delay: +1.39382e+07ns
++2.313942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 3 Uid: 42 TXtime: +2.3e+09ns RXtime: +2.31394e+09ns Delay: +1.39425e+07ns
++2.313946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 3 Uid: 43 TXtime: +2.3e+09ns RXtime: +2.31395e+09ns Delay: +1.39468e+07ns
++2.400000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 48 Time: +2.4s
++2.400000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 49 Time: +2.4s
++2.400000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 50 Time: +2.4s
++2.400000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 51 Time: +2.4s
++2.413933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 4 Uid: 48 TXtime: +2.4e+09ns RXtime: +2.41393e+09ns Delay: +1.39338e+07ns
++2.413938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 4 Uid: 49 TXtime: +2.4e+09ns RXtime: +2.41394e+09ns Delay: +1.39382e+07ns
++2.413942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 4 Uid: 50 TXtime: +2.4e+09ns RXtime: +2.41394e+09ns Delay: +1.39425e+07ns
++2.413946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 4 Uid: 51 TXtime: +2.4e+09ns RXtime: +2.41395e+09ns Delay: +1.39468e+07ns
++2.500000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 56 Time: +2.5s
++2.500000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 57 Time: +2.5s
++2.500000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 58 Time: +2.5s
++2.500000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 59 Time: +2.5s
++2.513933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 5 Uid: 56 TXtime: +2.5e+09ns RXtime: +2.51393e+09ns Delay: +1.39338e+07ns
++2.513938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 5 Uid: 57 TXtime: +2.5e+09ns RXtime: +2.51394e+09ns Delay: +1.39382e+07ns
++2.513942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 5 Uid: 58 TXtime: +2.5e+09ns RXtime: +2.51394e+09ns Delay: +1.39425e+07ns
++2.513946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 5 Uid: 59 TXtime: +2.5e+09ns RXtime: +2.51395e+09ns Delay: +1.39468e+07ns
++2.600000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 64 Time: +2.6s
++2.600000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 65 Time: +2.6s
++2.600000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 66 Time: +2.6s
++2.600000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 67 Time: +2.6s
++2.613933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 6 Uid: 64 TXtime: +2.6e+09ns RXtime: +2.61393e+09ns Delay: +1.39338e+07ns
++2.613938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 6 Uid: 65 TXtime: +2.6e+09ns RXtime: +2.61394e+09ns Delay: +1.39382e+07ns
++2.613942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 6 Uid: 66 TXtime: +2.6e+09ns RXtime: +2.61394e+09ns Delay: +1.39425e+07ns
++2.613946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 6 Uid: 67 TXtime: +2.6e+09ns RXtime: +2.61395e+09ns Delay: +1.39468e+07ns
++2.700000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 72 Time: +2.7s
++2.700000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 73 Time: +2.7s
++2.700000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 74 Time: +2.7s
++2.700000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 75 Time: +2.7s
++2.713933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 7 Uid: 72 TXtime: +2.7e+09ns RXtime: +2.71393e+09ns Delay: +1.39338e+07ns
++2.713938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 7 Uid: 73 TXtime: +2.7e+09ns RXtime: +2.71394e+09ns Delay: +1.39382e+07ns
++2.713942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 7 Uid: 74 TXtime: +2.7e+09ns RXtime: +2.71394e+09ns Delay: +1.39425e+07ns
++2.713946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 7 Uid: 75 TXtime: +2.7e+09ns RXtime: +2.71395e+09ns Delay: +1.39468e+07ns
++2.800000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 80 Time: +2.8s
++2.800000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 81 Time: +2.8s
++2.800000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 82 Time: +2.8s
++2.800000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 83 Time: +2.8s
++2.813933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 8 Uid: 80 TXtime: +2.8e+09ns RXtime: +2.81393e+09ns Delay: +1.39338e+07ns
++2.813938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 8 Uid: 81 TXtime: +2.8e+09ns RXtime: +2.81394e+09ns Delay: +1.39382e+07ns
++2.813942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 8 Uid: 82 TXtime: +2.8e+09ns RXtime: +2.81394e+09ns Delay: +1.39425e+07ns
++2.813946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 8 Uid: 83 TXtime: +2.8e+09ns RXtime: +2.81395e+09ns Delay: +1.39468e+07ns
++2.900000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 88 Time: +2.9s
++2.900000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 89 Time: +2.9s
++2.900000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 90 Time: +2.9s
++2.900000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 91 Time: +2.9s
++2.913933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 9 Uid: 88 TXtime: +2.9e+09ns RXtime: +2.91393e+09ns Delay: +1.39338e+07ns
++2.913938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 9 Uid: 89 TXtime: +2.9e+09ns RXtime: +2.91394e+09ns Delay: +1.39382e+07ns
++2.913942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 9 Uid: 90 TXtime: +2.9e+09ns RXtime: +2.91394e+09ns Delay: +1.39425e+07ns
++2.913946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 9 Uid: 91 TXtime: +2.9e+09ns RXtime: +2.91395e+09ns Delay: +1.39468e+07ns
++3.000000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 96 Time: +3s
++3.000000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 97 Time: +3s
++3.000000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 98 Time: +3s
++3.000000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 99 Time: +3s
++3.013933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 10 Uid: 96 TXtime: +3e+09ns RXtime: +3.01393e+09ns Delay: +1.39338e+07ns
++3.013938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 10 Uid: 97 TXtime: +3e+09ns RXtime: +3.01394e+09ns Delay: +1.39382e+07ns
++3.013942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 10 Uid: 98 TXtime: +3e+09ns RXtime: +3.01394e+09ns Delay: +1.39425e+07ns
++3.013946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 10 Uid: 99 TXtime: +3e+09ns RXtime: +3.01395e+09ns Delay: +1.39468e+07ns
++3.100000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 104 Time: +3.1s
++3.100000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 105 Time: +3.1s
++3.100000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 106 Time: +3.1s
++3.100000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 107 Time: +3.1s
++3.113933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 11 Uid: 104 TXtime: +3.1e+09ns RXtime: +3.11393e+09ns Delay: +1.39338e+07ns
++3.113938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 11 Uid: 105 TXtime: +3.1e+09ns RXtime: +3.11394e+09ns Delay: +1.39382e+07ns
++3.113942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 11 Uid: 106 TXtime: +3.1e+09ns RXtime: +3.11394e+09ns Delay: +1.39425e+07ns
++3.113946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 11 Uid: 107 TXtime: +3.1e+09ns RXtime: +3.11395e+09ns Delay: +1.39468e+07ns
++3.200000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 112 Time: +3.2s
++3.200000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 113 Time: +3.2s
++3.200000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 114 Time: +3.2s
++3.200000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 115 Time: +3.2s
++3.213933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 12 Uid: 112 TXtime: +3.2e+09ns RXtime: +3.21393e+09ns Delay: +1.39338e+07ns
++3.213938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 12 Uid: 113 TXtime: +3.2e+09ns RXtime: +3.21394e+09ns Delay: +1.39382e+07ns
++3.213942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 12 Uid: 114 TXtime: +3.2e+09ns RXtime: +3.21394e+09ns Delay: +1.39425e+07ns
++3.213946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 12 Uid: 115 TXtime: +3.2e+09ns RXtime: +3.21395e+09ns Delay: +1.39468e+07ns
++3.300000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 120 Time: +3.3s
++3.300000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 121 Time: +3.3s
++3.300000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 122 Time: +3.3s
++3.300000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 123 Time: +3.3s
++3.313933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 13 Uid: 120 TXtime: +3.3e+09ns RXtime: +3.31393e+09ns Delay: +1.39338e+07ns
++3.313938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 13 Uid: 121 TXtime: +3.3e+09ns RXtime: +3.31394e+09ns Delay: +1.39382e+07ns
++3.313942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 13 Uid: 122 TXtime: +3.3e+09ns RXtime: +3.31394e+09ns Delay: +1.39425e+07ns
++3.313946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 13 Uid: 123 TXtime: +3.3e+09ns RXtime: +3.31395e+09ns Delay: +1.39468e+07ns
++3.400000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 128 Time: +3.4s
++3.400000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 129 Time: +3.4s
++3.400000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 130 Time: +3.4s
++3.400000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 131 Time: +3.4s
++3.413933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 14 Uid: 128 TXtime: +3.4e+09ns RXtime: +3.41393e+09ns Delay: +1.39338e+07ns
++3.413938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 14 Uid: 129 TXtime: +3.4e+09ns RXtime: +3.41394e+09ns Delay: +1.39382e+07ns
++3.413942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 14 Uid: 130 TXtime: +3.4e+09ns RXtime: +3.41394e+09ns Delay: +1.39425e+07ns
++3.413946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 14 Uid: 131 TXtime: +3.4e+09ns RXtime: +3.41395e+09ns Delay: +1.39468e+07ns
++3.500000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 136 Time: +3.5s
++3.500000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 137 Time: +3.5s
++3.500000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 138 Time: +3.5s
++3.500000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 139 Time: +3.5s
++3.513933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 15 Uid: 136 TXtime: +3.5e+09ns RXtime: +3.51393e+09ns Delay: +1.39338e+07ns
++3.513938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 15 Uid: 137 TXtime: +3.5e+09ns RXtime: +3.51394e+09ns Delay: +1.39382e+07ns
++3.513942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 15 Uid: 138 TXtime: +3.5e+09ns RXtime: +3.51394e+09ns Delay: +1.39425e+07ns
++3.513946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 15 Uid: 139 TXtime: +3.5e+09ns RXtime: +3.51395e+09ns Delay: +1.39468e+07ns
++3.600000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 144 Time: +3.6s
++3.600000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 145 Time: +3.6s
++3.600000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 146 Time: +3.6s
++3.600000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 147 Time: +3.6s
++3.613933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 16 Uid: 144 TXtime: +3.6e+09ns RXtime: +3.61393e+09ns Delay: +1.39338e+07ns
++3.613938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 16 Uid: 145 TXtime: +3.6e+09ns RXtime: +3.61394e+09ns Delay: +1.39382e+07ns
++3.613942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 16 Uid: 146 TXtime: +3.6e+09ns RXtime: +3.61394e+09ns Delay: +1.39425e+07ns
++3.613946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 16 Uid: 147 TXtime: +3.6e+09ns RXtime: +3.61395e+09ns Delay: +1.39468e+07ns
++3.700000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 152 Time: +3.7s
++3.700000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 153 Time: +3.7s
++3.700000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 154 Time: +3.7s
++3.700000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 155 Time: +3.7s
++3.713933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 17 Uid: 152 TXtime: +3.7e+09ns RXtime: +3.71393e+09ns Delay: +1.39338e+07ns
++3.713938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 17 Uid: 153 TXtime: +3.7e+09ns RXtime: +3.71394e+09ns Delay: +1.39382e+07ns
++3.713942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 17 Uid: 154 TXtime: +3.7e+09ns RXtime: +3.71394e+09ns Delay: +1.39425e+07ns
++3.713946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 17 Uid: 155 TXtime: +3.7e+09ns RXtime: +3.71395e+09ns Delay: +1.39468e+07ns
++3.800000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 160 Time: +3.8s
++3.800000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 161 Time: +3.8s
++3.800000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 162 Time: +3.8s
++3.800000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 163 Time: +3.8s
++3.813933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 18 Uid: 160 TXtime: +3.8e+09ns RXtime: +3.81393e+09ns Delay: +1.39338e+07ns
++3.813938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 18 Uid: 161 TXtime: +3.8e+09ns RXtime: +3.81394e+09ns Delay: +1.39382e+07ns
++3.813942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 18 Uid: 162 TXtime: +3.8e+09ns RXtime: +3.81394e+09ns Delay: +1.39425e+07ns
++3.813946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 18 Uid: 163 TXtime: +3.8e+09ns RXtime: +3.81395e+09ns Delay: +1.39468e+07ns
++3.900000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 168 Time: +3.9s
++3.900000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 169 Time: +3.9s
++3.900000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 170 Time: +3.9s
++3.900000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 171 Time: +3.9s
++3.913933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 19 Uid: 168 TXtime: +3.9e+09ns RXtime: +3.91393e+09ns Delay: +1.39338e+07ns
++3.913938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 19 Uid: 169 TXtime: +3.9e+09ns RXtime: +3.91394e+09ns Delay: +1.39382e+07ns
++3.913942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 19 Uid: 170 TXtime: +3.9e+09ns RXtime: +3.91394e+09ns Delay: +1.39425e+07ns
++3.913946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 19 Uid: 171 TXtime: +3.9e+09ns RXtime: +3.91395e+09ns Delay: +1.39468e+07ns
++4.000000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 176 Time: +4s
++4.000000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 177 Time: +4s
++4.000000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 178 Time: +4s
++4.000000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 179 Time: +4s
++4.013933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 20 Uid: 176 TXtime: +4e+09ns RXtime: +4.01393e+09ns Delay: +1.39338e+07ns
++4.013938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 20 Uid: 177 TXtime: +4e+09ns RXtime: +4.01394e+09ns Delay: +1.39382e+07ns
++4.013942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 20 Uid: 178 TXtime: +4e+09ns RXtime: +4.01394e+09ns Delay: +1.39425e+07ns
++4.013946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 20 Uid: 179 TXtime: +4e+09ns RXtime: +4.01395e+09ns Delay: +1.39468e+07ns
++4.100000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 184 Time: +4.1s
++4.100000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 185 Time: +4.1s
++4.100000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 186 Time: +4.1s
++4.100000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 187 Time: +4.1s
++4.113933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 21 Uid: 184 TXtime: +4.1e+09ns RXtime: +4.11393e+09ns Delay: +1.39338e+07ns
++4.113938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 21 Uid: 185 TXtime: +4.1e+09ns RXtime: +4.11394e+09ns Delay: +1.39382e+07ns
++4.113942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 21 Uid: 186 TXtime: +4.1e+09ns RXtime: +4.11394e+09ns Delay: +1.39425e+07ns
++4.113946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 21 Uid: 187 TXtime: +4.1e+09ns RXtime: +4.11395e+09ns Delay: +1.39468e+07ns
++4.200000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 192 Time: +4.2s
++4.200000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 193 Time: +4.2s
++4.200000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 194 Time: +4.2s
++4.200000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 195 Time: +4.2s
++4.213933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 22 Uid: 192 TXtime: +4.2e+09ns RXtime: +4.21393e+09ns Delay: +1.39338e+07ns
++4.213938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 22 Uid: 193 TXtime: +4.2e+09ns RXtime: +4.21394e+09ns Delay: +1.39382e+07ns
++4.213942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 22 Uid: 194 TXtime: +4.2e+09ns RXtime: +4.21394e+09ns Delay: +1.39425e+07ns
++4.213946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 22 Uid: 195 TXtime: +4.2e+09ns RXtime: +4.21395e+09ns Delay: +1.39468e+07ns
++4.300000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 200 Time: +4.3s
++4.300000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 201 Time: +4.3s
++4.300000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 202 Time: +4.3s
++4.300000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 203 Time: +4.3s
++4.313933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 23 Uid: 200 TXtime: +4.3e+09ns RXtime: +4.31393e+09ns Delay: +1.39338e+07ns
++4.313938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 23 Uid: 201 TXtime: +4.3e+09ns RXtime: +4.31394e+09ns Delay: +1.39382e+07ns
++4.313942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 23 Uid: 202 TXtime: +4.3e+09ns RXtime: +4.31394e+09ns Delay: +1.39425e+07ns
++4.313946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 23 Uid: 203 TXtime: +4.3e+09ns RXtime: +4.31395e+09ns Delay: +1.39468e+07ns
++4.400000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 208 Time: +4.4s
++4.400000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 209 Time: +4.4s
++4.400000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 210 Time: +4.4s
++4.400000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 211 Time: +4.4s
++4.413933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 24 Uid: 208 TXtime: +4.4e+09ns RXtime: +4.41393e+09ns Delay: +1.39338e+07ns
++4.413938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 24 Uid: 209 TXtime: +4.4e+09ns RXtime: +4.41394e+09ns Delay: +1.39382e+07ns
++4.413942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 24 Uid: 210 TXtime: +4.4e+09ns RXtime: +4.41394e+09ns Delay: +1.39425e+07ns
++4.413946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 24 Uid: 211 TXtime: +4.4e+09ns RXtime: +4.41395e+09ns Delay: +1.39468e+07ns
++4.500000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 216 Time: +4.5s
++4.500000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 217 Time: +4.5s
++4.500000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 218 Time: +4.5s
++4.500000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 219 Time: +4.5s
++4.513933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 25 Uid: 216 TXtime: +4.5e+09ns RXtime: +4.51393e+09ns Delay: +1.39338e+07ns
++4.513938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 25 Uid: 217 TXtime: +4.5e+09ns RXtime: +4.51394e+09ns Delay: +1.39382e+07ns
++4.513942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 25 Uid: 218 TXtime: +4.5e+09ns RXtime: +4.51394e+09ns Delay: +1.39425e+07ns
++4.513946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 25 Uid: 219 TXtime: +4.5e+09ns RXtime: +4.51395e+09ns Delay: +1.39468e+07ns
++4.600000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 224 Time: +4.6s
++4.600000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 225 Time: +4.6s
++4.600000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 226 Time: +4.6s
++4.600000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 227 Time: +4.6s
++4.613933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 26 Uid: 224 TXtime: +4.6e+09ns RXtime: +4.61393e+09ns Delay: +1.39338e+07ns
++4.613938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 26 Uid: 225 TXtime: +4.6e+09ns RXtime: +4.61394e+09ns Delay: +1.39382e+07ns
++4.613942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 26 Uid: 226 TXtime: +4.6e+09ns RXtime: +4.61394e+09ns Delay: +1.39425e+07ns
++4.613946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 26 Uid: 227 TXtime: +4.6e+09ns RXtime: +4.61395e+09ns Delay: +1.39468e+07ns
++4.700000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 232 Time: +4.7s
++4.700000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 233 Time: +4.7s
++4.700000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 234 Time: +4.7s
++4.700000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 235 Time: +4.7s
++4.713933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 27 Uid: 232 TXtime: +4.7e+09ns RXtime: +4.71393e+09ns Delay: +1.39338e+07ns
++4.713938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 27 Uid: 233 TXtime: +4.7e+09ns RXtime: +4.71394e+09ns Delay: +1.39382e+07ns
++4.713942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 27 Uid: 234 TXtime: +4.7e+09ns RXtime: +4.71394e+09ns Delay: +1.39425e+07ns
++4.713946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 27 Uid: 235 TXtime: +4.7e+09ns RXtime: +4.71395e+09ns Delay: +1.39468e+07ns
++4.800000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 240 Time: +4.8s
++4.800000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 241 Time: +4.8s
++4.800000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 242 Time: +4.8s
++4.800000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 243 Time: +4.8s
++4.813933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 28 Uid: 240 TXtime: +4.8e+09ns RXtime: +4.81393e+09ns Delay: +1.39338e+07ns
++4.813938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 28 Uid: 241 TXtime: +4.8e+09ns RXtime: +4.81394e+09ns Delay: +1.39382e+07ns
++4.813942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 28 Uid: 242 TXtime: +4.8e+09ns RXtime: +4.81394e+09ns Delay: +1.39425e+07ns
++4.813946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 28 Uid: 243 TXtime: +4.8e+09ns RXtime: +4.81395e+09ns Delay: +1.39468e+07ns
++4.900000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 248 Time: +4.9s
++4.900000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 249 Time: +4.9s
++4.900000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 250 Time: +4.9s
++4.900000000s TraceDelay TX 512 bytes to 1.0.0.2 Uid: 251 Time: +4.9s
++4.913933838s TraceDelay: RX 512 bytes from 7.0.0.2 Sequence Number: 29 Uid: 248 TXtime: +4.9e+09ns RXtime: +4.91393e+09ns Delay: +1.39338e+07ns
++4.913938174s TraceDelay: RX 512 bytes from 7.0.0.3 Sequence Number: 29 Uid: 249 TXtime: +4.9e+09ns RXtime: +4.91394e+09ns Delay: +1.39382e+07ns
++4.913942510s TraceDelay: RX 512 bytes from 7.0.0.4 Sequence Number: 29 Uid: 250 TXtime: +4.9e+09ns RXtime: +4.91394e+09ns Delay: +1.39425e+07ns
++4.913946846s TraceDelay: RX 512 bytes from 7.0.0.5 Sequence Number: 29 Uid: 251 TXtime: +4.9e+09ns RXtime: +4.91395e+09ns Delay: +1.39468e+07ns
+UE 1 - paquets recus : 30
+UE 2 - paquets recus : 30
+UE 3 - paquets recus : 30
+UE 4 - paquets recus : 30
+Simulation terminee.

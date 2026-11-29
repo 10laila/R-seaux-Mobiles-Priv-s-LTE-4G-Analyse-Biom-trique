@@ -1,0 +1,162 @@
+[0/2] Re-checking globbed directories...
+ninja: no work to do.
+AnimationInterface WARNING:Node:1 Does not have a mobility model. Use SetConstantPosition if it is stationary
+AnimationInterface WARNING:Node:2 Does not have a mobility model. Use SetConstantPosition if it is stationary
+AnimationInterface WARNING:Node:1 Does not have a mobility model. Use SetConstantPosition if it is stationary
+AnimationInterface WARNING:Node:2 Does not have a mobility model. Use SetConstantPosition if it is stationary
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::BasicEnergySource; use ns3::energy::BasicEnergySource instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Deprecation warning for name ns3::LrWpanNetDevice; use ns3::lrwpan::LrWpanNetDevice instead
+Simulation LTE NetAnim demarree
+Nombre UE : 4
+Bande passante : 50 RB
+Serveur : 1.0.0.2
+UE 1 - paquets recus : 30
+UE 2 - paquets recus : 30
+UE 3 - paquets recus : 30
+UE 4 - paquets recus : 30
+Simulation terminee.

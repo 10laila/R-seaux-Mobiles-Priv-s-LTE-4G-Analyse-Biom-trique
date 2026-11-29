@@ -1,0 +1,35 @@
+#!/bin/bash
+# Lance l'eNodeB et l'UE srsRAN reliés par ZeroMQ (radio virtuelle), avec Open5GS comme cœur.
+#   PRB=25|50|100  -> 5 | 10 | 20 MHz
+#   Usage : sudo PRB=50 ./02_run_lte.sh        (Ctrl+C pour arrêter)
+set -e
+PRB=${PRB:-50}
+case $PRB in 25) SRATE=5.76e6;; 50) SRATE=11.52e6;; 100) SRATE=23.04e6;; *) echo "PRB = 25, 50 ou 100"; exit 1;; esac
+LOG=${LOG:-/tmp/lte_logs}; mkdir -p $LOG
+ip netns add ue1 2>/dev/null || true
+
+srsenb --enb.mme_addr=127.0.0.2 --enb.gtp_bind_addr=127.0.1.1 --enb.s1c_bind_addr=127.0.1.1 \
+       --enb.n_prb=$PRB --enb.mcc=001 --enb.mnc=01 \
+       --rf.device_name=zmq \
+       --rf.device_args="fail_on_disconnect=true,tx_port=tcp://*:2000,rx_port=tcp://localhost:2001,id=enb,base_srate=$SRATE" \
+       > $LOG/enb.log 2>&1 &
+ENB=$!; sleep 3
+
+srsue --rf.device_name=zmq \
+      --rf.device_args="tx_port=tcp://*:2001,rx_port=tcp://localhost:2000,id=ue,base_srate=$SRATE" \
+      --gw.netns=ue1 --usim.imsi=001010123456780 --usim.k=00112233445566778899aabbccddeeff \
+      --usim.opc=63BFA50EE6523365FF14C1F45F88737D --usim.algo=milenage \
+      > $LOG/ue.log 2>&1 &
+UE=$!
+trap 'kill $UE; sleep 1; kill $ENB' INT TERM EXIT
+
+echo "Attente de l'attachement…"
+for i in $(seq 60); do
+  IP=$(ip netns exec ue1 ip -4 addr show tun_srsue 2>/dev/null | awk '/inet /{print $2}')
+  [ -n "$IP" ] && break; sleep 1
+done
+[ -z "$IP" ] && { echo "Échec d'attachement : voir $LOG/ue.log et /var/log/open5gs/mme.log"; exit 1; }
+ip netns exec ue1 ip route replace default dev tun_srsue
+echo "UE attaché : tun_srsue = $IP  (PRB=$PRB)"
+echo "Réseau LTE actif. Dans un autre terminal : sudo ./03_scenario1_network.sh"
+wait $UE

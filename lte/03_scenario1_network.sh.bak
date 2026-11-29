@@ -1,0 +1,24 @@
+#!/bin/bash
+# Scénario 1 (partie réseau) : attachement, RTT et débit UL/DL sur la chaîne LTE virtualisée.
+# Prérequis : 02_run_lte.sh en cours d'exécution.  Usage : sudo PRB=50 ./03_scenario1_network.sh
+set -e
+cd "$(dirname "$0")/.."; mkdir -p results
+PRB=${PRB:-50}; OUT=${OUT:-results/scenario1_reseau.csv}; GW=10.45.0.1
+UE_IP=$(ip netns exec ue1 ip -4 addr show tun_srsue | awk '/inet /{print $2}' | cut -d/ -f1)
+echo "UE = $UE_IP"
+[ -f $OUT ] || echo "prb,mesure,rep,valeur,unite" > $OUT
+
+echo "== RTT (100 pings UE -> cœur)"
+ip netns exec ue1 ping -c 100 -i 0.2 $GW | awk -v p=$PRB -F'time=' '/time=/{split($2,a," "); print p",rtt_ms,"NR","a[1]",ms"}' >> $OUT
+ip netns exec ue1 ping -c 100 -i 0.2 -q $GW | tail -2
+
+echo "== Débit TCP montant / descendant (iperf3, 5 x 10 s)"
+iperf3 -s -B $GW -D; sleep 1
+for r in 1 2 3 4 5; do
+  UL=$(ip netns exec ue1 iperf3 -c $GW -t 10 -J | python3 -c "import json,sys;print(json.load(sys.stdin)['end']['sum_received']['bits_per_second']/1e6)")
+  DL=$(ip netns exec ue1 iperf3 -c $GW -t 10 -R -J | python3 -c "import json,sys;print(json.load(sys.stdin)['end']['sum_received']['bits_per_second']/1e6)")
+  echo "$PRB,debit_ul,$r,$UL,Mbps" >> $OUT; echo "$PRB,debit_dl,$r,$DL,Mbps" >> $OUT
+  echo "  essai $r : UL=$UL Mb/s  DL=$DL Mb/s"
+done
+pkill -f "iperf3 -s -B $GW" || true
+echo "Résultats ajoutés à $OUT"

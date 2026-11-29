@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrôle d'accès LTE privé</title>
+<style>
+  :root{--fond:#f4f6f8;--carte:#fff;--texte:#1b2430;--doux:#667386;--trait:#d8dee6;
+        --ok:#16794a;--refus:#b3261e;--attente:#1d5fbf;--alerte:#9a6200}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fond);color:var(--texte);font:15px/1.45 system-ui,sans-serif}
+  main{max-width:1100px;margin:auto;padding:20px}
+  h1{margin:0 0 4px;font-size:22px}
+  p.sous{margin:0 0 16px;color:var(--doux)}
+  button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:8px 16px;background:var(--attente);color:#fff;cursor:pointer}
+  button:disabled{opacity:.4;cursor:default}
+  #erreur{background:#fdecea;color:var(--refus);border-radius:6px;padding:10px 14px;margin:12px 0}
+  .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px;margin-top:16px}
+  @media(max-width:540px){.grille{grid-template-columns:1fr}}
+  .carte{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:16px}
+  .carte.actif{border-color:var(--attente);box-shadow:0 0 0 2px var(--attente)}
+  .tete{display:flex;gap:12px;align-items:center}
+  .tete img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:var(--trait)}
+  .tete div{flex:1;min-width:0}
+  h2{margin:0;font-size:17px}
+  .desc,.imsi,.attendu{color:var(--doux);font-size:13px}
+  ol{list-style:none;padding:0;margin:14px 0}
+  li{display:grid;grid-template-columns:24px 150px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--trait)}
+  li .icone{font-weight:700;text-align:center}
+  li .msg{color:var(--doux);font-size:13px}
+  li.ok .icone{color:var(--ok)} li.refus .icone,li.refus .msg{color:var(--refus)}
+  li.erreur .icone{color:var(--alerte)} li.en_cours .icone{color:var(--attente)}
+  li.non_atteint{opacity:.45}
+  .verdict{border-radius:8px;padding:12px;text-align:center;font-weight:700;font-size:17px;background:var(--fond);color:var(--doux)}
+  .verdict.ok{background:var(--ok);color:#fff} .verdict.refus{background:var(--refus);color:#fff}
+  .verdict.erreur{background:#fff1d6;color:var(--alerte);font-size:14px;overflow-wrap:anywhere}
+  .conforme{font-size:13px;margin-top:6px;text-align:center}
+  details{margin-top:8px;font-size:13px}
+  pre{overflow:auto;background:var(--fond);padding:8px;border-radius:6px;font-size:11px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Contrôle d'accès sur réseau LTE privé</h1>
+  <p class="sous">Chaîne réelle : srsUE → srsENB (ZeroMQ) → Open5GS → serveur d'authentification. Un seul UE radio : les cas se jouent l'un après l'autre.</p>
+  <button id="tous">Lancer les 4 cas</button>
+  <div id="erreur" hidden></div>
+  <div class="grille" id="grille"></div>
+</main>
+<script>
+const ETAPES = [["radio","1. Radio LTE"],["reseau","2. SIM (réseau, AKA)"],["sim","3. SIM (serveur)"],["visage","4. Visage"]];
+const ICONES = {ok:"✔",refus:"✘",erreur:"!",en_cours:"…",non_atteint:"–"};
+let cas = [];
+const $ = (s, r=document) => r.querySelector(s);
+function el(balise, classe, texte){const e=document.createElement(balise);if(classe)e.className=classe;if(texte!==undefined)e.textContent=texte;return e}
+
+async function lancer(nom){
+  const r = await fetch("/api/lancer",{method:"POST",headers:{"Content-Type":"application/json","X-Demo":"1"},body:JSON.stringify({cas:nom})});
+  if(!r.ok) montrerErreur((await r.json()).erreur);
+  rafraichir();
+}
+function montrerErreur(t){const z=$("#erreur");z.hidden=!t;z.textContent=t||""}
+
+function construire(){
+  for(const c of cas){
+    const carte=el("section","carte");carte.id="cas-"+c.nom;
+    const tete=el("div","tete"), img=el("img"), info=el("div"), b=el("button","", "Lancer");
+    img.src="/photo/"+c.nom;img.alt="Photo présentée";
+    info.append(el("h2","",c.titre),el("div","desc",c.description),el("div","imsi","IMSI "+c.imsi));
+    b.onclick=()=>lancer(c.nom);
+    tete.append(img,info,b);
+    carte.append(tete,el("ol"),el("div","verdict"),el("div","conforme"),el("div","attendu","Résultat attendu : "+c.libelle_attendu),el("div","preuves"));
+    $("#grille").append(carte);
+  }
+}
+
+function dessiner(etat){
+  for(const c of cas){
+    const carte=$("#cas-"+c.nom), evts=etat.journal[c.nom]||[];
+    carte.classList.toggle("actif",etat.en_cours===c.nom);
+    $("button",carte).disabled=etat.occupe;
+    const liste=$("ol",carte);liste.replaceChildren();
+    for(const [id,titre] of ETAPES){
+      const dernier=evts.filter(e=>e.etape===id).pop();
+      const li=el("li",dernier?dernier.statut:"non_atteint");
+      li.append(el("span","icone",dernier?ICONES[dernier.statut]:"○"),el("span","",titre),el("span","msg",dernier?dernier.message:""));
+      liste.append(li);
+    }
+    const v=evts.find(e=>e.etape==="verdict"), zone=$(".verdict",carte);
+    zone.className="verdict "+(v?v.statut:"");
+    zone.textContent=v?v.message:etat.en_cours===c.nom?"Test en cours…":"Pas encore testé";
+    $(".conforme",carte).textContent=v?(v.conforme?"✔ Conforme à l'attendu":"✘ Non conforme à l'attendu"):"";
+    const preuves=$(".preuves",carte), signature=v?JSON.stringify([v.preuves_ue,v.preuves_reseau]):"";
+    if(preuves.dataset.s!==signature){            // ne pas refermer le panneau à chaque rafraîchissement
+      preuves.dataset.s=signature;preuves.replaceChildren();
+      if(v){const d=el("details");d.append(el("summary","","Preuves (journaux)"),
+        el("pre","",["— srsUE —",...v.preuves_ue,"","— Open5GS —",...v.preuves_reseau].join("\n")));preuves.append(d)}
+    }
+  }
+  $("#tous").disabled=etat.occupe;
+  montrerErreur(etat.erreur);
+}
+
+async function rafraichir(){
+  try{dessiner(await (await fetch("/api/etat")).json())}
+  catch{montrerErreur("Le serveur de démonstration ne répond plus.")}
+}
+(async()=>{
+  cas=await (await fetch("/api/cas")).json();
+  construire();$("#tous").onclick=()=>lancer("tous");
+  await rafraichir();setInterval(rafraichir,1000);
+})();
+</script>
+</body>
+</html>

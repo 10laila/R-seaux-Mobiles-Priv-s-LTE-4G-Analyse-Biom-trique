@@ -1,0 +1,3 @@
+scenario,tentatives,requêtes_abouties,erreurs_reseau,sim_valides,visages_acceptes,acces_acceptes,distance_moyenne,temps_total_moyen_ms,temps_total_median_ms
+Genuine,30,29,1,29,29,29,0.4847,202.6718965517242,160.956
+Impostor,30,30,0,30,0,0,0.6332999999999998,188.44466666666668,177.3715

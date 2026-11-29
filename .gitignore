@@ -1,0 +1,7 @@
+auth/users.json
+auth/photos/
+.venv-biometrie/
+__pycache__/
+*.pyc
+# contexte de securite srsUE (contient une cle de session)
+.ctxt

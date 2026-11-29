@@ -1,0 +1,4 @@
+profile,user,imsi,mode,quality,width,rep,payload_bytes,t_chal_ms,t_prep_ms,t_req_ms,t_total_ms,server_ms,sim_ok,face_ok,accepted,distance,error
+normal,,001010123456780,image,75,250,0,,,,,,,,,,,ConnectTimeout
+normal,,001010123456780,image,75,250,0,11308,61.269,0.46,148.65,210.378,87.612,True,False,False,0.6333,
+normal,,001010123456780,image,75,250,0,16276,375.065,0.739,113.085,488.888,48.268,True,False,False,,
