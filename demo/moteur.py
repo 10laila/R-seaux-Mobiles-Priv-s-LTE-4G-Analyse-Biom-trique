@@ -28,20 +28,24 @@ from datetime import datetime
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(KIT / "scripts"))
+import commun  # noqa: E402
+
+PARAMETRES = commun.parametres()
 CONFIG = KIT / "lte/config"
 PHOTOS = KIT / "auth/photos"
 PYTHON = KIT / ".venv-biometrie/bin/python"
 RESULTATS = KIT / "results/demo"
 
-PASSERELLE = "10.45.0.1"
+PASSERELLE = PARAMETRES["PASSERELLE"]
 SERVEUR = f"http://{PASSERELLE}:8000"
 TITRE_SERVEUR = "Auth SIM + Biométrie (LTE privé)"
 NETNS = "ue1"
-PRB = int(os.environ.get("PRB", "50"))
+PRB = int(PARAMETRES["PRB"])
 DEBITS = {25: "5.76e6", 50: "11.52e6", 100: "23.04e6"}
 DELAI_ATTACHE = 60  # secondes
 
-IMSI_ABONNE = "001010123456780"
+IMSI_ABONNE = PARAMETRES["IMSI"]
 IMSI_INCONNU = "001010123456799"  # ne doit PAS exister dans Open5GS
 
 CAS = {
@@ -160,7 +164,7 @@ class Banc:
     def _cmd(*args, timeout=30):
         return subprocess.run(args, capture_output=True, text=True, errors="replace", timeout=timeout)
 
-    def verifier(self):
+    def verifier(self, photos=True):
         if os.geteuid() != 0:
             raise ErreurDemo("Il faut les droits administrateur : lancez la commande avec sudo.")
         for outil in ("srsenb", "srsue", "stdbuf", "ip", "pgrep"):
@@ -168,7 +172,8 @@ class Banc:
                 raise ErreurDemo(f"Commande introuvable : {outil}")
         fichiers = [PYTHON, KIT / "auth/users.json", KIT / "auth/client.py"]
         fichiers += [CONFIG / f for f in ("enb.conf", "ue.conf", "sib.conf", "rr.conf", "rb.conf")]
-        fichiers += [PHOTOS / c["photo"] for c in CAS.values()]
+        if photos:
+            fichiers += [PHOTOS / c["photo"] for c in CAS.values()]
         for f in fichiers:
             if not f.exists():
                 raise ErreurDemo(f"Fichier manquant : {f}")
@@ -212,16 +217,16 @@ class Banc:
         raise ErreurDemo(f"Le serveur d'authentification n'a pas démarré (journal : {journal.name})")
 
     # ----- radio
-    def demarrer_radio(self, imsi, k):
+    def demarrer_radio(self, imsi, k, prb=PRB):
         # Dossier neuf : srsUE ne trouve aucun fichier .ctxt et refait donc l'AKA complète.
         self.dossier = Path(tempfile.mkdtemp(prefix="demo_lte_"))
         enb = (CONFIG / "enb.conf").read_text()
         for cle, fichier in (("sib_config", "sib.conf"), ("rr_config", "rr.conf"), ("rb_config", "rb.conf")):
             enb = re.sub(rf"(?m)^{cle}\s*=.*$", f"{cle} = {CONFIG / fichier}", enb)
         (self.dossier / "enb.conf").write_text(enb)
-        debit = DEBITS[PRB]
+        debit = DEBITS[prb]
         self._lancer("enb", [
-            "srsenb", f"--enb.n_prb={PRB}",
+            "srsenb", f"--enb.n_prb={prb}",
             "--rf.device_args=fail_on_disconnect=true,tx_port=tcp://*:2000,"
             f"rx_port=tcp://localhost:2001,id=enb,base_srate={debit}",
             f"--log.filename={self.dossier / 'enb.log'}", str(self.dossier / "enb.conf")])
@@ -322,6 +327,27 @@ class Banc:
 
 
 # --------------------------------------------------------------------------- déroulement
+def attendre_attache(banc, delai=DELAI_ATTACHE):
+    """Attend une adresse IP ou un refus explicite. Renvoie (adresse ou None, analyse).
+
+    Sans adresse IP, la radio est arrêtée : srsUE vide alors ses journaux.
+    """
+    attache, analyse = None, analyser_ue("")
+    fin = time.time() + delai
+    while time.time() < fin:
+        analyse = analyser_ue(banc.journaux_ue())
+        attache = banc.adresse_ue()
+        if attache or analyse["refus"] or not banc.ue_en_vie():
+            break
+        banc.attendre(0.5)
+    if not attache:
+        banc.arreter_radio()
+        finale = analyser_ue(banc.journaux_ue())
+        if finale["preuves"]:
+            analyse = finale
+    return attache, analyse
+
+
 def jouer_cas(nom, banc, emettre, k, delai=DELAI_ATTACHE):
     """Joue un cas ; emettre(etape, statut, message, **details). Renvoie le résultat."""
     cas = CAS[nom]
@@ -335,13 +361,7 @@ def jouer_cas(nom, banc, emettre, k, delai=DELAI_ATTACHE):
         emettre("radio", "en_cours", f"Démarrage de l'eNodeB et de l'UE (IMSI {cas['imsi']})")
         banc.demarrer_radio(cas["imsi"], cle_alteree(k) if cas["mauvaise_cle"] else k)
         emettre("reseau", "en_cours", "Attachement LTE et authentification AKA en cours")
-        fin = time.time() + delai
-        while time.time() < fin:
-            analyse = analyser_ue(banc.journaux_ue())
-            attache = banc.adresse_ue()
-            if attache or analyse["refus"] or not banc.ue_en_vie():
-                break
-            banc.attendre(0.5)
+        attache, analyse = attendre_attache(banc, delai)
 
         if attache:
             emettre("radio", "ok", "Cellule LTE trouvée")
@@ -350,16 +370,12 @@ def jouer_cas(nom, banc, emettre, k, delai=DELAI_ATTACHE):
             reponse, erreur = banc.authentifier(cas["imsi"], cas["photo"], nom)
             if reponse is None:
                 emettre("sim", "erreur", f"Pas de réponse du serveur : {erreur}")
-        else:
-            banc.arreter_radio()  # srsUE vide ses journaux en s'arrêtant
-            analyse = analyser_ue(banc.journaux_ue())
     finally:
         banc.arreter_radio()
 
     analyse_finale = analyser_ue(banc.journaux_ue())
     preuves = analyse_finale["preuves"] or analyse["preuves"]
     if not attache:
-        analyse = analyse_finale
         if analyse["refus"]:
             emettre("radio", "ok", "Cellule LTE trouvée")
             emettre("reseau", "refus", analyse["motif"])
@@ -406,9 +422,10 @@ def enregistrer(resultats, fichier):
         if nouveau:
             w.writeheader()
         w.writerows(resultats)
-    if os.environ.get("SUDO_UID"):  # rendre les fichiers à l'utilisateur
-        for chemin in (fichier.parent, fichier):
-            os.chown(chemin, int(os.environ["SUDO_UID"]), int(os.environ["SUDO_GID"]))
+    commun.rendre_a_l_utilisateur(fichier.parent, fichier)
+    for r in resultats:
+        commun.journaliser("demo", "verdict", cas=r["cas"], imsi=r["imsi"], verdict=r["verdict"],
+                           conforme=r["conforme"])
 
 
 def fichier_resultats():
@@ -450,6 +467,7 @@ def main(noms):
         banc.verifier()
         k = lire_cle(CONFIG / "ue.conf")
         print(banc.demarrer_serveur())
+        commun.journal_de_lancement("demo", cas=noms or list(CAS))
         for nom in noms or list(CAS):
             print(f"\n=== {CAS[nom]['titre']} : {CAS[nom]['description']}")
             resultats.append(jouer_cas(nom, banc, afficher, k))

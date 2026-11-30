@@ -20,12 +20,13 @@ if [ "$MODE" = local ]; then  # même banc que le scénario 2, profil "normal"
   ip netns exec ue1 ip link set veth-ue up
 fi
 
-( cd auth && uvicorn server:app --host $SERVER_IP --port 8000 --workers ${WORKERS:-1} --log-level warning ) &
+PY="$PWD/.venv-biometrie/bin/python"
+( cd auth && "$PY" -m uvicorn server:app --host $SERVER_IP --port 8000 --workers ${WORKERS:-1} --log-level warning ) &
 SRV=$!; trap 'kill $SRV' EXIT; sleep 4
 
-mapfile -t USERS < <(python3 -c "import json;[print(k, v['name']) for k,v in json.load(open('auth/users.json')).items()]")
+mapfile -t USERS < <("$PY" -c "import json;[print(k, v['name']) for k,v in json.load(open('auth/users.json')).items()]")
 client() {  # $1 imsi  $2 nom  $3 étiquette  reste: options
-  ip netns exec ue1 python3 auth/client.py --server http://$SERVER_IP:8000 --imsi $1 --user-label $2 \
+  ip netns exec ue1 "$PY" auth/client.py --server http://$SERVER_IP:8000 --imsi $1 --user-label $2 \
      --probe "$PROBES/$2.jpg" --profile "$3" -n $N --out "$OUT" "${@:4}"
 }
 for mode in template image; do

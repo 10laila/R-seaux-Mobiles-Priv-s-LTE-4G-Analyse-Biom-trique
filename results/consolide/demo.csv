@@ -1,0 +1,19 @@
+campagne,horodatage,cas,imsi,attendu,verdict,conforme,attache,motif_reseau,sim_ok,face_ok,distance,t_total_ms
+demo_20261129_155951,2026-11-29T15:59:51,autorise,1010123456780,AUTORISE,AUTORISE,True,True,,True,True,0.4847,683.577
+demo_20261129_160235,2026-11-29T16:03:21,autorise,1010123456780,AUTORISE,AUTORISE,True,True,,True,True,0.4847,238.021
+demo_20261129_160235,2026-11-29T16:03:43,imposteur,1010123456780,REFUSE_BIOMETRIE,REFUSE_BIOMETRIE,True,True,,True,False,0.6333,201.527
+demo_20261129_160235,2026-11-29T16:04:03,mauvaise_cle,1010123456780,REFUSE_RESEAU,REFUSE_RESEAU,True,False,Échec AKA : l'UE et le réseau n'ont pas la même clé K (MAC invalide),,,,
+demo_20261129_160235,2026-11-29T16:04:14,imsi_inconnu,1010123456799,REFUSE_RESEAU,REFUSE_RESEAU,True,False,"Le réseau a rejeté l'attachement (Attach Reject, cause EMM 0x08)",,,,
+demo_20261129_163016,2026-11-29T16:30:16,autorise,1010123456780,AUTORISE,AUTORISE,True,True,,True,True,0.4847,165.266
+demo_20261129_163016,2026-11-29T16:30:30,imposteur,1010123456780,REFUSE_BIOMETRIE,REFUSE_BIOMETRIE,True,True,,True,False,0.6333,173.281
+demo_20261129_163016,2026-11-29T16:30:43,mauvaise_cle,1010123456780,REFUSE_RESEAU,REFUSE_RESEAU,True,False,Échec AKA : l'UE et le réseau n'ont pas la même clé K (MAC invalide),,,,
+demo_20261129_163016,2026-11-29T16:30:53,imsi_inconnu,1010123456799,REFUSE_RESEAU,REFUSE_RESEAU,True,False,"Le réseau a rejeté l'attachement (Attach Reject, cause EMM 0x08)",,,,
+demo_20261129_173513,2026-11-29T17:41:48,autorise,1010123456780,AUTORISE,AUTORISE,True,True,,True,True,0.4847,217.038
+demo_20261129_173513,2026-11-29T17:42:07,autorise,1010123456780,AUTORISE,AUTORISE,True,True,,True,True,0.4847,191.494
+demo_20261129_173513,2026-11-29T17:42:20,imposteur,1010123456780,REFUSE_BIOMETRIE,REFUSE_BIOMETRIE,True,True,,True,False,0.6333,223.668
+demo_20261129_173513,2026-11-29T17:42:34,mauvaise_cle,1010123456780,REFUSE_RESEAU,REFUSE_RESEAU,True,False,Échec AKA : l'UE et le réseau n'ont pas la même clé K (MAC invalide),,,,
+demo_20261129_173513,2026-11-29T17:42:43,imsi_inconnu,1010123456799,REFUSE_RESEAU,REFUSE_RESEAU,True,False,"Le réseau a rejeté l'attachement (Attach Reject, cause EMM 0x08)",,,,
+demo_20261129_174405,2026-11-29T17:44:25,autorise,1010123456780,AUTORISE,AUTORISE,True,True,,True,True,0.4847,235.301
+demo_20261129_174405,2026-11-29T17:44:38,imposteur,1010123456780,REFUSE_BIOMETRIE,REFUSE_BIOMETRIE,True,True,,True,False,0.6333,218.166
+demo_20261129_174405,2026-11-29T17:44:52,mauvaise_cle,1010123456780,REFUSE_RESEAU,REFUSE_RESEAU,True,False,Échec AKA : l'UE et le réseau n'ont pas la même clé K (MAC invalide),,,,
+demo_20261129_174405,2026-11-29T17:45:02,imsi_inconnu,1010123456799,REFUSE_RESEAU,REFUSE_RESEAU,True,False,"Le réseau a rejeté l'attachement (Attach Reject, cause EMM 0x08)",,,,

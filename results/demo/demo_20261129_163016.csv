@@ -1,0 +1,5 @@
+horodatage,cas,imsi,attendu,verdict,conforme,attache,motif_reseau,sim_ok,face_ok,distance,t_total_ms
+2026-11-29T16:30:16,autorise,001010123456780,AUTORISE,AUTORISE,True,True,,True,True,0.4847,165.266
+2026-11-29T16:30:30,imposteur,001010123456780,REFUSE_BIOMETRIE,REFUSE_BIOMETRIE,True,True,,True,False,0.6333,173.281
+2026-11-29T16:30:43,mauvaise_cle,001010123456780,REFUSE_RESEAU,REFUSE_RESEAU,True,False,Échec AKA : l'UE et le réseau n'ont pas la même clé K (MAC invalide),,,,
+2026-11-29T16:30:53,imsi_inconnu,001010123456799,REFUSE_RESEAU,REFUSE_RESEAU,True,False,"Le réseau a rejeté l'attachement (Attach Reject, cause EMM 0x08)",,,,

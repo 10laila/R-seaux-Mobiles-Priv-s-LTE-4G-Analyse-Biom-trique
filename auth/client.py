@@ -31,6 +31,7 @@ ap.add_argument("--profile", default="normal", help="étiquette du profil résea
 ap.add_argument("--user-label", default="")
 ap.add_argument("--timeout", type=float, default=30)
 ap.add_argument("--out", default="resultats_auth.csv")
+ap.add_argument("--campaign", default=os.environ.get("CAMPAGNE", ""), help="identifiant de campagne (CSV)")
 a = ap.parse_args()
 
 ki = a.ki or json.loads(Path(__file__).with_name("users.json").read_text())[a.imsi]["ki"]
@@ -39,15 +40,18 @@ h, w = src.shape[:2]
 img = cv2.resize(src, (a.width, int(h * a.width / w)), interpolation=cv2.INTER_AREA) if a.width != w else src
 
 FIELDS = ["profile", "user", "imsi", "mode", "quality", "width", "rep", "payload_bytes", "t_chal_ms", "t_prep_ms",
-          "t_req_ms", "t_total_ms", "server_ms", "sim_ok", "face_ok", "accepted", "distance", "error"]
+          "t_req_ms", "t_total_ms", "server_ms", "sim_ok", "face_ok", "accepted", "distance", "error", "campagne"]
 new = not os.path.exists(a.out)
-f = open(a.out, "a", newline=""); wr = csv.DictWriter(f, FIELDS)
+if not new:  # ancien fichier : garder son en-tête pour ne pas décaler les colonnes
+    with open(a.out, newline="") as ancien:
+        FIELDS = next(csv.reader(ancien), None) or FIELDS
+f = open(a.out, "a", newline=""); wr = csv.DictWriter(f, FIELDS, extrasaction="ignore")
 if new: wr.writeheader()
 
 with httpx.Client(base_url=a.server, timeout=a.timeout) as c:
     for rep in range(a.n):
         row = dict(profile=a.profile, user=a.user_label, imsi=a.imsi, mode=a.mode, quality=a.quality,
-                   width=a.width, rep=rep, error="")
+                   width=a.width, rep=rep, error="", campagne=a.campaign)
         try:
             t0 = time.perf_counter()
             rand = bytes.fromhex(c.get(f"/challenge/{a.imsi}").json()["rand"])

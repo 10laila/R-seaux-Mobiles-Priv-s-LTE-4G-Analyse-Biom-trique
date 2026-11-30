@@ -16,6 +16,8 @@ from http.server import ThreadingHTTPServer
 import moteur
 import serveur_demo
 
+moteur.commun.journaliser = lambda *a, **k: None  # les tests n'écrivent pas dans les journaux
+
 K = "00112233445566778899aabbccddeeff"
 SUCCES = "Network authentication successful\n"
 

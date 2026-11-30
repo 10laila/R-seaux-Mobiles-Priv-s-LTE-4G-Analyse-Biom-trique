@@ -11,7 +11,7 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_DIR="$SCRIPT_DIR/config"
 
-PRB=${PRB:-50}
+. "$SCRIPT_DIR/../scripts/charger_config.sh"   # PRB (variable d'environnement prioritaire)
 
 case "$PRB" in
     25) SRATE=5.76e6 ;;

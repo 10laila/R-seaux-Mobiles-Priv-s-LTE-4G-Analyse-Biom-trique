@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accès LTE privé</title>
+<style>
+  :root{--fond:#f4f6f8;--carte:#fff;--texte:#1b2430;--doux:#667386;--trait:#d8dee6;--ok:#16794a;--refus:#b3261e;--action:#1d5fbf}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--fond);color:var(--texte);font:15px/1.5 system-ui,sans-serif}
+  main{max-width:640px;margin:auto;padding:20px}
+  h1{font-size:22px;margin:0 0 14px} h2{font-size:17px;margin:0 0 10px}
+  section{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:18px;margin-bottom:14px}
+  button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:9px 16px;background:var(--action);color:#fff;cursor:pointer;margin:4px 6px 4px 0}
+  button.second{background:#e4e9f0;color:var(--texte)} button:disabled{opacity:.4;cursor:default}
+  input[type=text]{font:inherit;width:100%;max-width:280px;padding:9px;border:1px solid var(--trait);border-radius:6px;letter-spacing:1px}
+  video,canvas{display:block;max-width:100%;border-radius:8px;margin:10px 0;background:#000}
+  .message{padding:12px 14px;border-radius:8px;background:#e9eef5}
+  .message.ok{background:var(--ok);color:#fff;font-weight:700} .message.refus{background:var(--refus);color:#fff;font-weight:700}
+  .doux{color:var(--doux);font-size:13px} li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Accès au réseau LTE privé</h1>
+  <div id="alerte" class="message refus" hidden></div>
+
+  <section id="info">
+    <h2>1. Information avant la capture</h2>
+    <ul>
+      <li><b>Finalité :</b> contrôler l'accès au service, dans le cadre d'un travail pratique.</li>
+      <li><b>Données traitées :</b> IMSI de la SIM, photo du visage, gabarit facial (128 nombres).</li>
+      <li><b>Photo présentée :</b> traitée en mémoire, jamais enregistrée, abandonnée après la décision.</li>
+      <li><b>Conservé :</b> la photo et le gabarit d'enrôlement (dossier <code>auth/</code>), jusqu'à leur suppression par le groupe.</li>
+      <li><b>Journal :</b> date, IMSI, décision, distance et taille envoyée. Aucune image. Pas d'effacement automatique.</li>
+      <li><b>Limites :</b> échange en HTTP non chiffré par l'application ; aucune détection du vivant.</li>
+      <li><b>Tentatives :</b> <span id="regle"></span></li>
+      <li>Vous pouvez refuser, et demander au groupe la suppression de vos données.</li>
+    </ul>
+    <label><input type="checkbox" id="accord"> J'ai lu ces informations et j'accepte la capture de mon visage.</label>
+  </section>
+
+  <section id="saisie">
+    <h2>2. Votre SIM</h2>
+    <input type="text" id="imsi" inputmode="numeric" maxlength="15" placeholder="IMSI (15 chiffres)" autocomplete="off">
+    <button id="verifier" disabled>Vérifier la SIM</button>
+  </section>
+
+  <section id="capture" hidden>
+    <h2>3. Votre visage</h2>
+    <button id="camera" class="second">Activer la caméra</button>
+    <button id="photo" class="second" hidden>Prendre la photo</button>
+    <label class="doux">ou choisir un fichier : <input type="file" id="fichier" accept="image/*"></label>
+    <video id="video" autoplay muted playsinline hidden></video>
+    <canvas id="apercu" hidden></canvas>
+    <p>
+      <label><input type="radio" name="mode" value="image" checked> envoyer l'image</label><br>
+      <label><input type="radio" name="mode" value="template"> envoyer le gabarit (calculé sur le terminal)</label>
+    </p>
+    <button id="envoyer" disabled>S'authentifier</button>
+    <div class="doux" id="restantes"></div>
+  </section>
+
+  <div id="message" class="message" hidden></div>
+  <p class="doux" id="details"></p>
+  <button id="terminer" class="second" hidden>Terminer la session</button>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const video=$("#video"), toile=$("#apercu");
+let flux=null, prete=false, phase="accueil";
+
+async function appel(chemin, corps, entetes){
+  const r=await fetch(chemin,{method:"POST",headers:{"X-App":"1",...entetes},body:corps});
+  const d=await r.json();
+  alerte(r.ok?"":d.erreur);
+  await rafraichir();
+}
+function alerte(t){const z=$("#alerte");z.hidden=!t;z.textContent=t||""}
+function couperCamera(){if(flux){flux.getTracks().forEach(t=>t.stop());flux=null}video.hidden=true;$("#photo").hidden=true}
+function effacerPhoto(){toile.getContext("2d").clearRect(0,0,toile.width,toile.height);toile.width=toile.height=0;
+  toile.hidden=true;prete=false;$("#fichier").value="";$("#envoyer").disabled=true}
+function dessiner(source,l,h){const e=Math.min(1,1280/l);toile.width=l*e;toile.height=h*e;
+  toile.getContext("2d").drawImage(source,0,0,toile.width,toile.height);toile.hidden=false;prete=true;$("#envoyer").disabled=false}
+
+const majBouton=()=>$("#verifier").disabled=!($("#accord").checked&&/^\d{15}$/.test($("#imsi").value));
+$("#accord").onchange=$("#imsi").oninput=majBouton;
+$("#verifier").onclick=()=>appel("/api/sim",JSON.stringify({imsi:$("#imsi").value,consentement:$("#accord").checked}),{"Content-Type":"application/json"});
+$("#camera").onclick=async()=>{
+  couperCamera();effacerPhoto();alerte("");
+  // petite taille et cadence modérée : moins de données à faire passer par l'USB virtuel
+  try{flux=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},frameRate:{ideal:15}}})}
+  catch(e){return alerte(`Caméra indisponible (${e.name}). Dans une machine virtuelle, connectez la webcam, ou choisissez un fichier.`)}
+  const courant=flux, bouton=$("#photo");
+  bouton.hidden=false;bouton.disabled=true;
+  video.onloadeddata=()=>{bouton.disabled=false;alerte("")};   // une première image est arrivée
+  video.srcObject=flux;video.hidden=false;video.play().catch(()=>{});
+  setTimeout(()=>{if(flux===courant&&bouton.disabled)
+    alerte("La caméra est ouverte mais ne transmet aucune image (fréquent en machine virtuelle). Reconnectez-la, ou choisissez un fichier.")},6000);
+};
+$("#photo").onclick=()=>{
+  if(!video.videoWidth)return alerte("Aucune image reçue de la caméra.");
+  dessiner(video,video.videoWidth,video.videoHeight);couperCamera();
+};
+$("#fichier").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const b=await createImageBitmap(f);couperCamera();dessiner(b,b.width,b.height);b.close()}catch{alerte("Fichier image illisible.")}
+};
+$("#envoyer").onclick=()=>{
+  if(!prete)return;$("#envoyer").disabled=true;
+  toile.toBlob(async b=>{
+    const mode=$("input[name=mode]:checked").value;
+    effacerPhoto();   // l'aperçu est effacé dès l'envoi
+    await appel("/api/visage",b,{"Content-Type":"image/jpeg","X-Mode":mode});
+  },"image/jpeg",0.92);
+};
+$("#terminer").onclick=async()=>{couperCamera();effacerPhoto();$("#imsi").value="";$("#accord").checked=false;majBouton();await appel("/api/terminer")};
+
+async function rafraichir(){
+  let e;try{e=await (await fetch("/api/etat")).json()}catch{return alerte("L'application ne répond plus.")}
+  phase=e.phase;
+  $("#info").hidden=$("#saisie").hidden=phase!=="accueil";
+  $("#capture").hidden=phase!=="visage";
+  if(phase!=="visage"){couperCamera();effacerPhoto()}
+  const m=$("#message");m.hidden=!e.message;m.textContent=e.message;
+  m.className="message"+(phase==="accepte"?" ok":phase==="refuse"?" refus":"");
+  $("#restantes").textContent="Tentatives restantes : "+e.restantes;
+  const d=e.decision;
+  $("#details").textContent=d?`Mode ${d.mode} · ${d.payload_bytes} octets · distance ${d.distance??"–"} · ${d.t_total_ms??"–"} ms`:"";
+  $("#terminer").hidden=!["visage","accepte","refuse"].includes(phase);
+}
+(async()=>{
+  const i=await (await fetch("/api/infos")).json();
+  $("#regle").textContent=`${i.maximum} échecs au maximum, puis blocage de l'IMSI pendant ${i.blocage} secondes.`;
+  await rafraichir();setInterval(rafraichir,1000);
+})();
+</script>
+</body>
+</html>

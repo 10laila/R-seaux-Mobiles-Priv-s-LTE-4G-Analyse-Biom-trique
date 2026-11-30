@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Enrôlement d'un utilisateur à partir de l'USIM de test et d'une photo."""
 
+import argparse
 import json
 import re
-import sys
 import os
 from pathlib import Path
 
@@ -43,19 +43,27 @@ def read_usim_config(path):
 
 
 def main():
-    if len(sys.argv) != 2:
-        raise SystemExit(
-            "Usage : python auth/enroll.py auth/photos/user1.jpg"
-        )
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("photo", help="par exemple auth/photos/user1.jpg")
+    ap.add_argument("--imsi", help="autre abonné (défaut : celui de ue.conf)")
+    ap.add_argument("--ki", help="clé K de cet abonné, 32 chiffres hexadécimaux")
+    a = ap.parse_args()
+    if bool(a.imsi) != bool(a.ki):
+        raise SystemExit("--imsi et --ki vont ensemble.")
 
-    photo = Path(sys.argv[1]).expanduser()
+    photo = Path(a.photo).expanduser()
     if not photo.is_absolute():
         photo = ROOT / photo
 
     if not photo.is_file():
         raise SystemExit(f"Photo introuvable : {photo}")
 
-    imsi, ki = read_usim_config(CONFIG)
+    if a.imsi:
+        if not re.fullmatch(r"\d{15}", a.imsi) or not re.fullmatch(r"[0-9a-fA-F]{32}", a.ki):
+            raise SystemExit("IMSI (15 chiffres) ou clé (32 chiffres hexadécimaux) invalide.")
+        imsi, ki = a.imsi, a.ki.lower()
+    else:
+        imsi, ki = read_usim_config(CONFIG)
 
     image = face_recognition.load_image_file(str(photo))
     locations = face_recognition.face_locations(image)

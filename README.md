@@ -1,53 +1,85 @@
-# Kit de simulation : authentification SIM + biométrie sur un réseau LTE privé
+# Authentification SIM + biométrie sur un réseau LTE privé
 
 Groupe A4, ISIC3, module Systèmes Mobiles Avancés 4G/5G (2026/2027)
 
 ## Contenu
 
-| Dossier | Rôle | Scénario |
-|---|---|---|
-| `lte/` | Installation et lancement d'Open5GS + srsRAN 4G/ZeroMQ, mesures RTT et débit | 1 (réseau) |
-| `biometrie/lfw_eval.py` | FAR, FRR, EER, ROC, DET sur LFW, plus l'effet de la qualité JPEG et de la résolution | 1 (biométrie) |
-| `auth/` | Serveur FastAPI (SIM + visage), client, enrôlement | 2 et 3 |
-| `scenario2/` | Image ou template, 3 profils réseau (tc-netem, ou `nfq_netem.py` si netem est absent) | 2 |
-| `scenario3/` | 4 utilisateurs successifs ou simultanés, balayage NS-3 LENA (5, 10, 20 MHz ; 1 à 32 UE) | 3 |
-| `analysis/analyse.py` | Moyennes, IC 95 % (Student), tableaux de synthèse, figures | 5 |
-| `results/` | Résultats déjà obtenus (voir `results/RESULTATS.md`) | |
+| Dossier | Rôle |
+|---|---|
+| `lte/` | Installation, configuration d'Open5GS, lancement eNB/UE |
+| `auth/` | Serveur FastAPI (SIM + visage), client, enrôlement |
+| `app/` | Application utilisateur (web, locale) |
+| `demo/` | Démonstration des 4 cas d'accès |
+| `biometrie/` | Évaluation LFW |
+| `scenario2/`, `scenario3/` | Image ou gabarit ; multi-utilisateurs et NS-3 |
+| `scripts/` | Campagnes, métriques, vérification SIM, figures, vérification, sauvegarde |
+| `config/` | Paramètres communs |
+| `results/` | Mesures ; `consolide/` (générés), `non_verifies/` (à ne pas citer) |
+| `figures/` | Figures du rapport (générées) |
+| `docs/METHODE.md` | Méthode et paramètres de chaque scénario |
 
-## Ordre d'exécution (Ubuntu 22.04 natif ou WSL2, en root)
+## Installation (une fois)
 
 ```bash
-cd lte
-sudo ./00_install.sh                 # une seule fois (≈ 20-30 min, compile srsRAN)
-sudo ./01_configure_open5gs.sh       # PLMN 001/01, TAC 7, 4 abonnés, NAT
-sudo PRB=50 ./02_run_lte.sh          # terminal 1 : eNB + UE (laisser tourner)
-sudo PRB=50 ./03_scenario1_network.sh   # terminal 2 : RTT + iperf3 → results/scenario1_reseau.csv
-#   refaire 02 + 03 avec PRB=25 (5 MHz) et PRB=100 (20 MHz)
-
-cd ../biometrie && python3 lfw_eval.py          # télécharge LFW automatiquement (≈ 30-60 min)
-
-cd ../auth
-#   photos/<prenom>.jpg : 1 photo d'enrôlement par membre (khadija.jpg, laila.jpg, aya.jpg…)
-#   probes/<prenom>.jpg : une AUTRE photo de chaque membre (prise le jour du test)
-python3 enroll.py photos/
-
-cd ..
-sudo MODE=lte PROBE=probes/khadija.jpg IMSI=001010123456780 N=31 ./scenario2/run_scenario2.sh
-sudo MODE=lte N=21 ./scenario3/run_multi_users.sh
-./scenario3/run_ns3_sweep.sh
-python3 analysis/analyse.py results
+cd lte && sudo ./00_install.sh && sudo ./01_configure_open5gs.sh && cd ..
+python3 -m venv .venv-biometrie && .venv-biometrie/bin/pip install -r requirements.txt
+.venv-biometrie/bin/python auth/enroll.py auth/photos/user1.jpg
 ```
 
-Si `tc qdisc add … netem` répond « Specified qdisc kind is unknown » (cas de certains noyaux WSL2), ajoutez `EMU=nfq` à la commande du scénario 2.
+## Interface unique
 
-## Points méthodologiques à reprendre dans le rapport
+```bash
+sudo .venv-biometrie/bin/python interface/serveur.py       # http://127.0.0.1:8090
+.venv-biometrie/bin/python interface/serveur.py            # consultation seule, sans radio
+.venv-biometrie/bin/python interface/test_interface.py     # tests sans radio
+```
 
-- **Facteur SIM.** Dans la chaîne LTE, l'attachement de l'UE prouve déjà l'AKA 3GPP (USIM, Milenage, HSS Open5GS). Le serveur ajoute une couche applicative de type défi-réponse : `RES = HMAC-SHA256(Ki, RAND)`. Elle lie l'identité IMSI à la requête biométrique.
-- **Mode template.** Le client envoie 128 valeurs float32, soit 512 octets. Le mode image envoie un JPEG de 5 à 50 Ko.
-- **Un seul UE radio.** srsRAN 4G avec ZeroMQ ne gère qu'un UE. Les 4 utilisateurs du test applicatif partagent donc le tunnel `ue1`. La montée en charge radio vient de NS-3, qui simule sa propre cellule. Les deux résultats se complètent mais ne se mélangent pas.
-- **Chauffe.** La 1re tentative de chaque série est écartée, car elle ouvre la connexion TCP et charge le modèle. D'où `N=31`, qui donne 30 mesures utiles.
-- **Profils réseau.** Ils s'appliquent dans chaque sens :
-  - normal : 10 ± 2 ms ;
-  - latence : 100 ± 20 ms ;
-  - pertes : 10 ± 2 ms et 5 % de pertes ;
-  - tous les profils sont limités à 20 Mb/s.
+Réseau, procédures, authentification en direct, mesures, calculs, comparaisons et figures
+exportables en PNG. Les mesures affichées viennent de `results/consolide/` (relancer
+`scripts/figures.py` après une nouvelle campagne puis recharger la page). Un seul programme
+peut piloter la radio à la fois.
+
+## Utilisation (depuis ce dossier)
+
+La démonstration, l'application et la campagne réseau lancent elles-mêmes la radio : n'en
+exécuter qu'une à la fois, sans `02_run_lte.sh`.
+
+```bash
+sudo .venv-biometrie/bin/python app/application.py          # http://127.0.0.1:8081
+sudo .venv-biometrie/bin/python demo/serveur_demo.py        # http://127.0.0.1:8080
+sudo .venv-biometrie/bin/python scripts/campagne_reseau.py  # scénario 1, 25/50/100 PRB
+```
+
+Scénario 2 (deux terminaux) :
+
+```bash
+sudo lte/02_run_lte.sh
+sudo PROBE=auth/photos/user1_test.jpg N=30 scenario2/run_scenario2.sh
+```
+
+Sans `sudo` :
+
+```bash
+python3 scripts/ns3_balayage.py                    # scénario 3
+.venv-biometrie/bin/python scripts/figures.py      # figures + results/RESULTATS.md
+.venv-biometrie/bin/python scripts/verifier.py     # contrôles de cohérence
+scripts/sauvegarde.sh                              # archive dans ~/sauvegardes
+```
+
+## Tests de la logique (sans radio)
+
+```bash
+python3 demo/test_moteur.py
+.venv-biometrie/bin/python scripts/test_scripts.py
+.venv-biometrie/bin/python app/test_application.py
+```
+
+## Points à reprendre dans le rapport
+
+- **Facteur SIM.** L'attachement LTE prouve l'AKA 3GPP (Milenage, HSS Open5GS). Le serveur ajoute
+  un défi-réponse `HMAC-SHA256(Ki, RAND)` qui lie l'IMSI à la requête biométrique.
+- **Un seul UE radio** avec cette configuration ZeroMQ. La montée en charge vient de NS-3, qui
+  simule sa propre cellule : les deux résultats ne se mélangent pas.
+- **Limites.** Pas de détection du vivant ; en mode gabarit, le serveur fait confiance au
+  terminal ; échanges HTTP non chiffrés par l'application.
+- **Données personnelles.** `auth/photos/` et `auth/users.json` restent hors de git.

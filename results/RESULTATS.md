@@ -1,72 +1,183 @@
-# Résultats obtenus (11/11/2026)
+# Résultats
 
-> **Provenance des chiffres.**
-> - Les résultats NS-3 viennent d'une vraie simulation : 180 exécutions de LENA (ns-3.44).
-> - Les résultats des scénarios 2 et 3 (partie applicative) ont été mesurés sur un banc local. Le client et le serveur réels communiquent par une paire veth, avec émulation des profils réseau, mais **sans la couche radio LTE**. La photo de test est une image d'exemple, pas un membre du groupe.
-> - Les mesures sur la chaîne Open5GS/srsRAN et l'évaluation sur LFW restent à faire sur votre PC avec les scripts du kit.
+> Fichier généré par `scripts/figures.py` : ne pas le modifier à la main.
+> `results/non_verifies/` n'est pas utilisé.
 
-## Scénario 3 : montée en charge radio (NS-3 LENA)
+## Scénario 1 : réseau LTE
 
-Paramètres de la simulation :
-- 1 eNodeB, UE répartis entre 20 et 300 m, ordonnanceur Proportional Fair, perte de propagation de Friis ;
-- authentifications simultanées (étalées sur 10 ms) ;
-- 5 répétitions par point, IC 95 % (Student).
+| PRB | Bande | Mesure | n | Moyenne | IC 95 % | Médiane | Campagne |
+|---|---|---|---|---|---|---|---|
+| 25 | 5 MHz | RTT (ms) | 100 | 31,35 | 1,33 | 31,05 | s1_20261129_163250 |
+| 25 | 5 MHz | montant (Mb/s) | 5 | 8,06 | 0,12 | 8,04 | s1_20261129_163250 |
+| 25 | 5 MHz | descendant (Mb/s) | 5 | 15,59 | 0,06 | 15,59 | s1_20261129_163250 |
+| 50 | 10 MHz | RTT (ms) | 100 | 31,06 | 1,35 | 31,50 | s1_20261129_163250 |
+| 50 | 10 MHz | montant (Mb/s) | 5 | 18,57 | 0,35 | 18,71 | s1_20261129_163250 |
+| 50 | 10 MHz | descendant (Mb/s) | 5 | 31,22 | 0,52 | 31,41 | s1_20261129_163250 |
+| 100 | 20 MHz | RTT (ms) | 100 | 30,35 | 1,32 | 30,55 | s1_20261129_163250 |
+| 100 | 20 MHz | montant (Mb/s) | 5 | 39,52 | 0,32 | 39,57 | s1_20261129_163250 |
+| 100 | 20 MHz | descendant (Mb/s) | 5 | 50,21 | 4,25 | 50,25 | s1_20261129_163250 |
 
-Délai de transfert uplink moyen d'une requête (ms) :
+Le RTT inclut les premiers pings, plus lents : comparer la moyenne à la médiane.
 
-| UE | template 5 MHz | template 10 MHz | template 20 MHz | image 5 MHz | image 10 MHz | image 20 MHz |
+Figures : `figures/s1_debit.png`, `figures/s1_rtt.png`.
+Sources : `results/campagnes/s1_20261129_163250/scenario1.csv`.
+
+## Biométrie : LFW
+
+| Paires | Non détectées | EER | Seuil EER | FAR (seuil 0,6) | FRR (seuil 0,6) | Précision 10-fold |
 |---|---|---|---|---|---|---|
-| 1 | 14,5 | 14,5 | 14,5 | 23,5 | 18,5 | 16,5 |
-| 4 | 15,0 | 14,5 | 14,4 | 48,1 | 29,2 | 20,3 |
-| 8 | 16,3 | 14,7 | 14,4 | 85,5 | 47,4 | 28,3 |
-| 16 | 21,7 | 15,9 | 14,5 | 160,5 | 84,9 | 46,8 |
-| 32 | 36,0 | 21,3 | 15,5 | 311,1 | 160,0 | 84,6 |
+| 6000 | 0,75 % | 1,38 % | 0,637 | 0,47 % | 2,45 % | 98,69 ± 0,27 % |
 
-**Lecture.**
-- **Mode image.** Au-delà de 4 UE, le délai suit à peu près la loi « nombre d'UE × taille de l'image ÷ capacité uplink ». Il double quand on divise la bande par deux.
-- **Saturation de la voie montante.** Le débit uplink agrégé plafonne vers 16,6 Mb/s à 5 MHz, 31,7 Mb/s à 10 MHz et 58,7 Mb/s à 20 MHz.
-- **Mode template.** Il reste sous 16 ms jusqu'à 32 UE à 20 MHz.
-- **Ordre de grandeur.** À 32 UE, une cellule de 5 MHz qui reçoit des templates (36 ms) est 2,3 fois plus rapide qu'une cellule de 20 MHz qui reçoit des images (84,6 ms). Envoyer le template vaut donc mieux que quadrupler la bande.
-- **Aucune perte**, une fois le tampon RLC UM agrandi.
-- **Remarque utile pour la discussion.** Avec le tampon RLC UM par défaut (10 Ko), une image de 20 Ko envoyée en rafale perdait 55 % de ses paquets.
+FAR, FRR et EER portent sur les paires où un visage a été détecté.
 
-## Scénario 2 : image ou template sous 3 profils réseau (banc local)
+Effet de la dégradation de la photo présentée (1 000 paires) :
 
-Mesures sur 30 essais utiles par configuration. Délai de bout en bout (moyenne ± IC 95 %, en ms) :
+| Condition | Octets | Non détectées (%) | EER (%) | FRR système (%) |
+|---|---|---|---|---|
+| original | 18883 | 0,6 | 1,31 | 2,4 |
+| JPEG q=10 | 2994 | 4,2 | 2,51 | 11,3 |
+| JPEG q=30 | 4959 | 0,8 | 2,02 | 3,4 |
+| JPEG q=50 | 6371 | 0,7 | 1,51 | 3,6 |
+| JPEG q=75 | 8716 | 0,9 | 1,71 | 3,2 |
+| JPEG q=95 | 18883 | 0,8 | 1,51 | 2,8 |
+| largeur 60px | 1659 | 91,5 | 9,27 | 94,2 |
+| largeur 90px | 2526 | 1,7 | 1,73 | 5,6 |
+| largeur 120px | 3384 | 1,1 | 1,21 | 2,8 |
+| largeur 180px | 5725 | 0,8 | 0,71 | 2,4 |
 
-| Profil | Template (512 o) | Image q30 (7,4 Ko) | Image q75 (13,7 Ko) | Image q95 (30,4 Ko) | Image q75 640 px (52,8 Ko) |
+Figures : `figures/lfw_*.png`. Sources : `results/biometrie_250px/` (images 250 x 250 px).
+
+## Scénario 2 : image ou gabarit sur la chaîne LTE
+
+| Profil | Mode | Qualité | Largeur | Octets | n | Moyenne (ms) | IC 95 % | 95e centile | Acceptation (%) |
+|---|---|---|---|---|---|---|---|---|---|
+| debit | image | 30 | 250 | 5772 | 29 | 173,3 | 3,3 | 186,8 | 100 |
+| debit | image | 50 | 250 | 7298 | 29 | 189,4 | 5,0 | 206,3 | 100 |
+| debit | image | 75 | 120 | 3989 | 29 | 132,3 | 2,0 | 140,7 | 100 |
+| debit | image | 75 | 250 | 10146 | 29 | 197,3 | 4,5 | 215,4 | 100 |
+| debit | image | 75 | 480 | 24750 | 29 | 404,1 | 7,4 | 438,0 | 100 |
+| debit | image | 75 | 640 | 37954 | 29 | 588,1 | 20,1 | 637,5 | 100 |
+| debit | image | 95 | 250 | 22282 | 29 | 248,8 | 4,6 | 265,7 | 100 |
+| debit | template | – | 250 | 512 | 29 | 175,4 | 4,4 | 195,5 | 100 |
+| latence | image | 30 | 250 | 5772 | 29 | 556,8 | 7,2 | 582,3 | 100 |
+| latence | image | 50 | 250 | 7298 | 29 | 556,7 | 8,1 | 577,0 | 100 |
+| latence | image | 75 | 120 | 3989 | 29 | 536,2 | 14,5 | 572,0 | 100 |
+| latence | image | 75 | 250 | 10146 | 29 | 545,5 | 5,6 | 569,5 | 100 |
+| latence | image | 75 | 480 | 24750 | 29 | 821,8 | 31,2 | 954,1 | 100 |
+| latence | image | 75 | 640 | 37954 | 29 | 1027,4 | 22,6 | 1099,2 | 100 |
+| latence | image | 95 | 250 | 22282 | 29 | 553,5 | 8,5 | 585,0 | 100 |
+| latence | template | – | 250 | 512 | 29 | 539,7 | 8,2 | 571,1 | 100 |
+| normal | image | 30 | 250 | 5772 | 29 | 152,1 | 5,6 | 171,2 | 100 |
+| normal | image | 50 | 250 | 7298 | 29 | 147,6 | 6,3 | 178,7 | 100 |
+| normal | image | 75 | 120 | 3989 | 29 | 116,4 | 6,1 | 136,2 | 100 |
+| normal | image | 75 | 250 | 10146 | 29 | 157,2 | 4,7 | 178,6 | 100 |
+| normal | image | 75 | 480 | 24750 | 29 | 287,6 | 7,3 | 315,2 | 100 |
+| normal | image | 75 | 640 | 37954 | 29 | 421,4 | 7,3 | 453,2 | 100 |
+| normal | image | 95 | 250 | 22282 | 29 | 160,9 | 7,8 | 189,8 | 100 |
+| normal | template | – | 250 | 512 | 29 | 158,9 | 4,6 | 178,7 | 100 |
+| pertes | image | 30 | 250 | 5772 | 29 | 284,0 | 60,9 | 569,6 | 100 |
+| pertes | image | 50 | 250 | 7298 | 29 | 338,7 | 83,7 | 774,9 | 100 |
+| pertes | image | 75 | 120 | 3989 | 29 | 187,9 | 33,8 | 395,3 | 100 |
+| pertes | image | 75 | 250 | 10146 | 29 | 330,7 | 55,2 | 588,4 | 100 |
+| pertes | image | 75 | 480 | 24750 | 29 | 706,3 | 92,3 | 1083,3 | 100 |
+| pertes | image | 75 | 640 | 37954 | 29 | 915,3 | 142,7 | 1480,2 | 100 |
+| pertes | image | 95 | 250 | 22282 | 29 | 457,8 | 59,3 | 741,9 | 100 |
+| pertes | template | – | 250 | 512 | 29 | 215,5 | 31,0 | 337,8 | 100 |
+
+La première tentative de chaque série est écartée. Une seule photo est répétée : l'acceptation ne mesure pas un taux biométrique.
+
+Figures : `figures/s2_*.png`. Source : `results/campagnes/s2_lte_20261130_001221/scenario2.csv`.
+
+## Scénario 3 : montée en charge (simulation NS-3 LENA)
+
+Transfert montant en UDP uniquement : ni AKA, ni calcul biométrique. Succès = tous les paquets reçus en moins de 1000 ms.
+
+| Requête | Octets | Bande | UE | Délai moyen (ms) | IC 95 % | Pertes (%) | Succès (%) |
+|---|---|---|---|---|---|---|---|
+| gabarit | 512 | 5 MHz | 1 | 14,5 | 0,4 | 0,0 | 100 |
+| gabarit | 512 | 5 MHz | 2 | 14,5 | 0,3 | 0,0 | 100 |
+| gabarit | 512 | 5 MHz | 4 | 14,4 | 0,1 | 0,0 | 100 |
+| gabarit | 512 | 5 MHz | 8 | 14,4 | 0,1 | 0,0 | 100 |
+| gabarit | 512 | 5 MHz | 16 | 14,6 | 0,2 | 0,0 | 100 |
+| gabarit | 512 | 5 MHz | 32 | 15,6 | 0,2 | 0,0 | 100 |
+| gabarit | 512 | 5 MHz | 64 | 21,4 | 0,3 | 0,0 | 100 |
+| gabarit | 512 | 5 MHz | 128 | 33,3 | 0,2 | 0,0 | 100 |
+| gabarit | 512 | 10 MHz | 1 | 14,5 | 0,4 | 0,0 | 100 |
+| gabarit | 512 | 10 MHz | 2 | 14,5 | 0,3 | 0,0 | 100 |
+| gabarit | 512 | 10 MHz | 4 | 14,4 | 0,1 | 0,0 | 100 |
+| gabarit | 512 | 10 MHz | 8 | 14,4 | 0,1 | 0,0 | 100 |
+| gabarit | 512 | 10 MHz | 16 | 14,4 | 0,0 | 0,0 | 100 |
+| gabarit | 512 | 10 MHz | 32 | 14,5 | 0,0 | 0,0 | 100 |
+| gabarit | 512 | 10 MHz | 64 | 15,3 | 0,3 | 0,0 | 100 |
+| gabarit | 512 | 10 MHz | 128 | 21,4 | 0,1 | 0,0 | 100 |
+| gabarit | 512 | 20 MHz | 1 | 14,5 | 0,4 | 0,0 | 100 |
+| gabarit | 512 | 20 MHz | 2 | 14,5 | 0,3 | 0,0 | 100 |
+| gabarit | 512 | 20 MHz | 4 | 14,4 | 0,1 | 0,0 | 100 |
+| gabarit | 512 | 20 MHz | 8 | 14,4 | 0,1 | 0,0 | 100 |
+| gabarit | 512 | 20 MHz | 16 | 14,4 | 0,0 | 0,0 | 100 |
+| gabarit | 512 | 20 MHz | 32 | 14,5 | 0,1 | 0,0 | 100 |
+| gabarit | 512 | 20 MHz | 64 | 14,5 | 0,0 | 0,0 | 100 |
+| gabarit | 512 | 20 MHz | 128 | 15,3 | 0,2 | 0,0 | 100 |
+| image 250 px | 10146 | 5 MHz | 1 | 18,5 | 0,4 | 0,0 | 100 |
+| image 250 px | 10146 | 5 MHz | 2 | 20,5 | 2,6 | 0,0 | 100 |
+| image 250 px | 10146 | 5 MHz | 4 | 29,6 | 2,8 | 0,0 | 100 |
+| image 250 px | 10146 | 5 MHz | 8 | 48,2 | 0,9 | 0,0 | 100 |
+| image 250 px | 10146 | 5 MHz | 16 | 86,4 | 1,2 | 0,0 | 100 |
+| image 250 px | 10146 | 5 MHz | 32 | 163,1 | 0,6 | 0,0 | 100 |
+| image 250 px | 10146 | 5 MHz | 64 | 317,4 | 0,3 | 0,0 | 100 |
+| image 250 px | 10146 | 5 MHz | 128 | 625,1 | 0,2 | 0,0 | 100 |
+| image 250 px | 10146 | 10 MHz | 1 | 16,5 | 0,4 | 0,0 | 100 |
+| image 250 px | 10146 | 10 MHz | 2 | 17,0 | 0,9 | 0,0 | 100 |
+| image 250 px | 10146 | 10 MHz | 4 | 20,5 | 1,2 | 0,0 | 100 |
+| image 250 px | 10146 | 10 MHz | 8 | 28,3 | 1,0 | 0,0 | 100 |
+| image 250 px | 10146 | 10 MHz | 16 | 47,8 | 1,2 | 0,0 | 100 |
+| image 250 px | 10146 | 10 MHz | 32 | 85,9 | 0,8 | 0,0 | 100 |
+| image 250 px | 10146 | 10 MHz | 64 | 163,3 | 0,3 | 0,0 | 100 |
+| image 250 px | 10146 | 10 MHz | 128 | 317,4 | 0,2 | 0,0 | 100 |
+| image 250 px | 10146 | 20 MHz | 1 | 15,5 | 0,4 | 0,0 | 100 |
+| image 250 px | 10146 | 20 MHz | 2 | 15,6 | 0,4 | 0,0 | 100 |
+| image 250 px | 10146 | 20 MHz | 4 | 16,4 | 0,6 | 0,0 | 100 |
+| image 250 px | 10146 | 20 MHz | 8 | 19,2 | 0,6 | 0,0 | 100 |
+| image 250 px | 10146 | 20 MHz | 16 | 28,0 | 1,4 | 0,0 | 100 |
+| image 250 px | 10146 | 20 MHz | 32 | 47,5 | 0,5 | 0,0 | 100 |
+| image 250 px | 10146 | 20 MHz | 64 | 84,0 | 0,5 | 0,0 | 100 |
+| image 250 px | 10146 | 20 MHz | 128 | 158,6 | 0,3 | 0,0 | 100 |
+| image 640 px | 37954 | 5 MHz | 1 | 31,5 | 0,4 | 0,0 | 100 |
+| image 640 px | 37954 | 5 MHz | 2 | 47,3 | 1,8 | 0,0 | 100 |
+| image 640 px | 37954 | 5 MHz | 4 | 82,6 | 2,6 | 0,0 | 100 |
+| image 640 px | 37954 | 5 MHz | 8 | 153,1 | 0,7 | 0,0 | 100 |
+| image 640 px | 37954 | 5 MHz | 16 | 294,7 | 0,9 | 0,0 | 100 |
+| image 640 px | 37954 | 5 MHz | 32 | 579,3 | 0,5 | 0,0 | 100 |
+| image 640 px | 37954 | 5 MHz | 64 | 1149,5 | 0,4 | 0,0 | 0 |
+| image 640 px | 37954 | 5 MHz | 128 | 2289,1 | 0,2 | 0,0 | 0 |
+| image 640 px | 37954 | 10 MHz | 1 | 22,5 | 0,4 | 0,0 | 100 |
+| image 640 px | 37954 | 10 MHz | 2 | 29,1 | 2,1 | 0,0 | 100 |
+| image 640 px | 37954 | 10 MHz | 4 | 46,4 | 3,0 | 0,0 | 100 |
+| image 640 px | 37954 | 10 MHz | 8 | 81,9 | 0,5 | 0,0 | 100 |
+| image 640 px | 37954 | 10 MHz | 16 | 152,3 | 1,1 | 0,0 | 100 |
+| image 640 px | 37954 | 10 MHz | 32 | 294,5 | 0,5 | 0,0 | 100 |
+| image 640 px | 37954 | 10 MHz | 64 | 579,6 | 0,3 | 0,0 | 100 |
+| image 640 px | 37954 | 10 MHz | 128 | 1149,6 | 0,3 | 0,0 | 0 |
+| image 640 px | 37954 | 20 MHz | 1 | 18,5 | 0,4 | 0,0 | 100 |
+| image 640 px | 37954 | 20 MHz | 2 | 20,7 | 1,3 | 0,0 | 100 |
+| image 640 px | 37954 | 20 MHz | 4 | 28,3 | 1,9 | 0,0 | 100 |
+| image 640 px | 37954 | 20 MHz | 8 | 45,8 | 0,5 | 0,0 | 100 |
+| image 640 px | 37954 | 20 MHz | 16 | 81,2 | 1,2 | 0,0 | 100 |
+| image 640 px | 37954 | 20 MHz | 32 | 152,1 | 0,7 | 0,0 | 100 |
+| image 640 px | 37954 | 20 MHz | 64 | 286,2 | 0,4 | 0,0 | 100 |
+| image 640 px | 37954 | 20 MHz | 128 | 562,4 | 0,2 | 0,0 | 100 |
+
+Figure : `figures/s3_delai.png`. Source : `results/campagnes/ns3_20261129_231543/ns3.csv`.
+
+## Contrôle d'accès (démonstration sur la chaîne réelle)
+
+Dernier essai de chaque cas.
+
+| Cas | IMSI | Verdict | Attendu | Distance | Campagne |
 |---|---|---|---|---|---|
-| normal | 162 ± 5 | 176 ± 5 | 189 ± 5 | 224 ± 6 | 392 ± 9 |
-| latence | 608 ± 15 | 753 ± 17 | 1 037 ± 53 | 1 695 ± 72 | 2 586 ± 41 |
-| pertes | 244 ± 53 | 236 ± 54 | 218 ± 22 | 296 ± 41 | 413 ± 26 |
+| autorise | 1010123456780 | AUTORISE | AUTORISE | 0,4847 | demo_20261129_174405 |
+| imposteur | 1010123456780 | REFUSE_BIOMETRIE | REFUSE_BIOMETRIE | 0,6333 | demo_20261129_174405 |
+| mauvaise_cle | 1010123456780 | REFUSE_RESEAU | REFUSE_RESEAU | – | demo_20261129_174405 |
+| imsi_inconnu | 1010123456799 | REFUSE_RESEAU | REFUSE_RESEAU | – | demo_20261129_174405 |
 
-**Lecture.**
-- **Profil normal.** Le template n'est que 26 ms plus rapide que l'image q75. Son coût est dans le calcul de l'empreinte côté terminal (environ 106 ms). Le mode image, lui, paie environ 110 ms de traitement côté serveur.
-- **Profil latence élevée.** L'écart se creuse : 608 ms contre 1 037 ms. L'image demande plusieurs allers-retours TCP (démarrage lent), le template tient en un seul paquet.
-- **Profil pertes.** Il produit surtout une forte dispersion : le 95e centile atteint 540 à 610 ms à cause des retransmissions TCP. L'écart entre template et image n'y est pas significatif, car les IC se chevauchent.
-- **Résolution.** À 120 px de large, le visage n'est plus détecté et le taux d'acceptation tombe à 0 %. Il existe donc une résolution minimale à respecter.
-
-## Scénario 3 : 4 utilisateurs sur le même lien (banc local, sans netem)
-
-| Mode | Successives | 4 simultanées |
-|---|---|---|
-| template | 109 ± 2 ms | 217 ± 7 ms |
-| image | 110 ± 2 ms | 406 ± 22 ms |
-
-**Lecture.** En simultané, le mode image se dégrade presque deux fois plus que le template. Le serveur traite les 4 détections de visage à la suite.
-
-**Limite.** Ici, le client et le serveur tournent sur la même machine à 2 cœurs. La contention processeur gonfle donc ces chiffres.
-
-## Scénario 1 — Performances du réseau LTE
-
-Mesures réalisées avec srsRAN 4G, Open5GS et ZeroMQ.
-100 pings par configuration et 5 répétitions pour chaque débit.
-
-| PRB | Bande passante | RTT moyen (ms) | Pertes | UL moyen (Mbps) | DL moyen (Mbps) |
-|---:|---:|---:|---:|---:|---:|
-| 25 | 5 MHz | 30.349 | 0 % | 8.098 | 15.694 |
-| 50 | 10 MHz | 31.499 | 0 % | 18.661 | 31.217 |
-| 100 | 20 MHz | 30.992 | 0 % | 37.497 | 46.383 |
-
-Les débits augmentent avec la largeur de bande, tandis que le RTT
-moyen reste proche de 31 ms dans les trois configurations.
+Sources : `results/demo/`.

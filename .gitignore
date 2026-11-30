@@ -5,3 +5,5 @@ __pycache__/
 *.pyc
 # contexte de securite srsUE (contient une cle de session)
 .ctxt
+# journaux d execution (contiennent des IMSI et des decisions)
+results/journaux/

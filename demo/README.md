@@ -37,6 +37,16 @@ L'UE est lancé dans un dossier temporaire neuf, sans fichier `.ctxt` : l'authen
 AKA complète est refaite à chaque cas. `ue.conf` n'est pas modifié (IMSI et clé sont passés
 en ligne de commande).
 
+## Illustration dans NetAnim
+
+```bash
+python3 scripts/netanim_acces.py    # sans sudo -> results/netanim_acces.xml
+```
+
+Le dernier essai complet et conforme est rejoué avec NS-3. **NS-3 n'authentifie rien** :
+les verdicts et distances viennent du CSV, les paquets et leurs instants sont choisis pour
+la lisibilité, et le HSS est un nœud dessiné. À présenter comme une illustration.
+
 ## Limites
 
 - Un seul UE radio : les cas sont joués l'un après l'autre.
