@@ -239,7 +239,7 @@ const PAGES = {
         note("La bande augmente le débit ; la latence reste presque constante.")),
       carte("Chaîne réelle et simulation : ne pas mélanger", tableau(["", "Open5GS + srsRAN (réel virtualisé)", "NS-3 LENA (simulation)"], [["UE radio", "1", `1 à ${Math.max(...D.s3.synthese.map(x => x.n_ue))}`], ["Transport", "HTTP sur TCP", "UDP"], ["Authentification", "EPS-AKA + visage", "aucune"], ["Mesures", "RTT, débit, délai applicatif", "délai radio, gigue, pertes, débit"], ["Usage", "valider le fonctionnement", "étudier la tendance sous charge"]])),
       carte("Limites", el("ul", {}, ["Un seul UE radio sur la chaîne réelle ; pas de canal radio physique (ZeroMQ).", "Scénario 2 : une seule paire de photos ; les taux biométriques viennent de LFW.", "Aucune détection du vivant : une photo de l'abonné peut être acceptée.",
-        "Échanges HTTP non chiffrés par l'application.", "EEA0 placé en tête des préférences de chiffrement de la MME.", "En mode gabarit, le serveur fait confiance au calcul du terminal.", "NS-3 : ni AKA, ni TCP, ni calcul du visage.", "Authentifications simultanées de plusieurs membres sur la chaîne réelle : non réalisées."].map(x => el("li", {}, x)))));
+        "Échanges HTTP non chiffrés par l'application.", "EEA0 placé en tête des préférences de chiffrement de la MME.", "En mode gabarit, le serveur fait confiance au calcul du terminal.", "NS-3 : ni AKA, ni TCP, ni calcul du visage.", "Test à plusieurs utilisateurs sur la chaîne LTE : profils partageant un seul UE radio."].map(x => el("li", {}, x)))));
   }],
 };
 

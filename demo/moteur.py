@@ -217,7 +217,8 @@ class Banc:
         raise ErreurDemo(f"Le serveur d'authentification n'a pas démarré (journal : {journal.name})")
 
     # ----- radio
-    def demarrer_radio(self, imsi, k, prb=PRB):
+    def demarrer_radio(self, imsi, k, prb=PRB, opc=None):
+        """opc : à fournir quand l'abonné n'a pas l'OPc de ue.conf (autres abonnés d'Open5GS)."""
         # Dossier neuf : srsUE ne trouve aucun fichier .ctxt et refait donc l'AKA complète.
         self.dossier = Path(tempfile.mkdtemp(prefix="demo_lte_"))
         enb = (CONFIG / "enb.conf").read_text()
@@ -237,7 +238,8 @@ class Banc:
             "srsue",
             "--rf.device_args=tx_port=tcp://*:2001,"
             f"rx_port=tcp://localhost:2000,id=ue,base_srate={debit}",
-            f"--usim.imsi={imsi}", f"--usim.k={k}", f"--gw.netns={NETNS}",
+            f"--usim.imsi={imsi}", f"--usim.k={k}", *([f"--usim.opc={opc}"] if opc else []),
+            f"--gw.netns={NETNS}",
             "--log.nas_level=info", f"--log.filename={self.dossier / 'ue.log'}",
             str(CONFIG / "ue.conf")])
 

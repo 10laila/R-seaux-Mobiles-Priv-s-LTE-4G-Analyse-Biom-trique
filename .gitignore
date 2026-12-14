@@ -7,3 +7,10 @@ __pycache__/
 .ctxt
 # journaux d execution (contiennent des IMSI et des decisions)
 results/journaux/
+
+# fichiers locaux / générés
+auth/users.json.sauvegarde
+results/campagnes/
+probes/
+docs/
+compte_rendu/
